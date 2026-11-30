@@ -57,11 +57,8 @@ export const loadWithToolSearch = (request: ParsedRequest, announced: string[]):
 
 /** Moodle tools called from JavaScript run by the `execute` tool (opencode's Code Mode). */
 export function codeModeTools(protocol: Protocol): Invoker {
-  // The catalog lists the server with a few signatures (`tools.moodle.list_courses(`), or with none at all once its
-  // size budget is spent (`- moodle (34 tools, none shown)`). Either way the tools are called by name.
   const ready = (request: ParsedRequest) =>
-    request.tools.includes('execute') &&
-    (request.text.includes(`tools.${SERVER}.`) || request.text.includes(`- ${SERVER} (`));
+    request.tools.includes('execute') && request.text.includes(`tools.${SERVER}.`);
   return {
     protocol,
     invoke: (request, tool, args) =>

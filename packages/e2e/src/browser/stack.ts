@@ -102,7 +102,18 @@ export async function startStack(options: StackOptions): Promise<Stack> {
           ...(body && { body: new Uint8Array(body) }),
         });
         res.writeHead(reply.status, Object.fromEntries(reply.headers));
-        res.end(Buffer.from(await reply.arrayBuffer()));
+        // Stream the body: MCP clients may hold a response open (the server-sent events stream of `GET /mcp`) and
+        // wait for its headers before going on, so the reply must not be buffered until it ends.
+        const reader = reply.body?.getReader();
+        res.on('close', () => void reader?.cancel().catch(() => undefined));
+        if (reader) {
+          for (;;) {
+            const chunk = await reader.read();
+            if (chunk.done) break;
+            res.write(chunk.value as Uint8Array);
+          }
+        }
+        res.end();
         return;
       }
       const relative = normalize(url.pathname).replace(/^(\.\.[/\\])+/, '');
