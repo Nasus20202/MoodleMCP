@@ -16,7 +16,7 @@ These paths are relative to the server: the origin this file was served from. In
 ## How to proceed
 
 1. Fetch `/api/config` to see whether OAuth is available and which Moodle site is the default.
-2. Connect with one of the two options below. Ask the user for their Moodle token if you do not have one.
+2. Connect with one of the two options below. If you need the Moodle token and do not have it, do not ask for it in the chat. Ask the user to save it in a temporary file outside any git repository and to give you the path. Never open or print that file yourself: pass it to commands with shell substitution, such as `"$(cat PATH)"`, and delete the file afterwards. If you cannot run shell commands, use OAuth (option B) instead.
 3. Fetch `/api/tools` and follow its descriptions. Start by listing the user's courses, since most other tools need a course id from that list.
 4. Files in tool results come with a `fileurl`. Pass it to the file-reading tool from the catalogue to read the file.
 

@@ -1,6 +1,6 @@
 import { SITE_HEADER } from '@moodle-mcp/shared';
 
-import { mcpEndpoint } from './constants';
+import { llmsTxtUrl, mcpEndpoint } from './constants';
 
 export interface ConnectionDetails {
   token: string;
@@ -25,6 +25,31 @@ export function jsonConfig(details: ConnectionDetails): string {
 /** Remote-MCP config for OAuth sign-in: no credentials in it, the client runs the OAuth flow itself. */
 export function oauthJsonConfig(): string {
   return JSON.stringify({ mcpServers: { moodle: { type: 'http', url: mcpEndpoint() } } }, null, 2);
+}
+
+/**
+ * A prompt the user pastes into their agent, which then sets the server up by following llms.txt.
+ * It never holds the token: the agent asks for it, or the user signs in through OAuth.
+ */
+export function agentPrompt({ site }: { site?: string } = {}): string {
+  const lines = [
+    'Set up the Moodle MCP server so you can read my Moodle courses, assignments, grades and forums.',
+    '',
+    `1. Read the setup guide at ${llmsTxtUrl()} and follow it.`,
+    `2. Add the MCP server ${mcpEndpoint()} to your MCP settings as "moodle" (remote, Streamable HTTP).`,
+    '3. Sign me in. If your client supports OAuth, use it: I will paste my token on the sign-in page. Otherwise do not ask me to paste the token into the chat. Ask me to save my Moodle mobile token in a temporary file outside any git repository, and to tell you the file path. Never open or print that file yourself: pass it to commands with shell substitution, such as "$(cat PATH)", in the "Authorization: Bearer <token>" header, and delete the file when you are done.',
+  ];
+  if (site) {
+    lines.push(
+      `   My Moodle site is ${site}, not the server default: send it as the ${SITE_HEADER} header, or enter it on the sign-in page.`,
+    );
+  }
+  lines.push(
+    '4. Check the connection by listing my courses, then tell me it works and what you can do now.',
+    '',
+    'Never write my token into a file that is committed to git.',
+  );
+  return lines.join('\n');
 }
 
 /** Claude Code with OAuth: add the server, then sign in from its /mcp menu. */

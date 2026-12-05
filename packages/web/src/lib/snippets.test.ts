@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import {
+  agentPrompt,
   claudeCodeCommand,
   codexCommand,
   codexConfig,
@@ -89,5 +90,30 @@ describe('snippets', () => {
       headerExamples({ token: 't', ...(site && { site }) }).find((e) => e.title === 'Codex: command')?.note;
     expect(note()).toBeUndefined();
     expect(note('https://m.example')).toMatch(/custom site/);
+  });
+});
+
+describe('agentPrompt', () => {
+  it('points the agent at llms.txt and at the endpoint', () => {
+    const prompt = agentPrompt();
+    expect(prompt).toContain('https://mcp.example/llms.txt');
+    expect(prompt).toContain('https://mcp.example/mcp');
+    expect(prompt).not.toMatch(/X-Moodle-URL/);
+  });
+
+  it('names the site only when it differs from the default', () => {
+    expect(agentPrompt({ site: 'https://m.example' })).toContain('My Moodle site is https://m.example');
+    expect(agentPrompt({ site: 'https://m.example' })).toContain('X-Moodle-URL');
+  });
+
+  it('never contains a token', () => {
+    expect(agentPrompt({ site: 'https://m.example' })).not.toMatch(/Bearer [^<]/);
+  });
+
+  it('keeps the token out of the chat: it goes through a temporary file', () => {
+    const prompt = agentPrompt();
+    expect(prompt).toMatch(/temporary file/);
+    expect(prompt).toMatch(/do not ask me to paste the token into the chat/);
+    expect(prompt).toMatch(/\$\(cat PATH\)/);
   });
 });

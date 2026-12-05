@@ -109,6 +109,21 @@ test.describe('setup page (no OAuth)', () => {
     await expect(page.getByText('X-Moodle-URL:')).toHaveCount(0);
   });
 
+  test('offers an agent prompt that links to llms.txt and never holds the token', async ({ page }) => {
+    await page.goto('/');
+    const prompt = page.locator('pre', { hasText: 'Set up the Moodle MCP server' });
+    await expect(prompt).toContainText('/llms.txt');
+    await expect(prompt).toContainText('/mcp');
+
+    await page.getByPlaceholder('moodlemobile://token=…').fill(tokenLink(BOB.token));
+    await expect(page.getByText('✓ Token ready')).toBeVisible();
+    await expect(prompt).not.toContainText(BOB.token);
+
+    await page.getByRole('button', { name: 'Copy prompt' }).click();
+    await expect(page.getByRole('button', { name: '✓ Copied' })).toBeVisible();
+    expect(await readClipboard(page)).toMatch(/\/llms\.txt[\s\S]*\/mcp/);
+  });
+
   test('rejects text that is not a Moodle link', async ({ page }) => {
     await page.goto('/');
     await page.getByPlaceholder('moodlemobile://token=…').fill('hello there');
