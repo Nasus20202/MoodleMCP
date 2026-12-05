@@ -3,8 +3,10 @@
     text: string;
     label?: string;
     disabled?: boolean;
+    /** Stretch to the full width of its container. */
+    block?: boolean;
   }
-  let { text, label = 'Copy', disabled = false }: Props = $props();
+  let { text, label = 'Copy', disabled = false, block = false }: Props = $props();
 
   const FEEDBACK_MS = 1500;
   let copied = $state(false);
@@ -20,6 +22,13 @@
   }
 </script>
 
-<button type="button" class="btn btn-secondary" class:btn-disabled={disabled} {disabled} onclick={copy}>
+<button
+  type="button"
+  class="btn btn-secondary"
+  class:btn-disabled={disabled}
+  class:w-full={block}
+  {disabled}
+  onclick={copy}
+>
   {copied ? '✓ Copied' : label}
 </button>
