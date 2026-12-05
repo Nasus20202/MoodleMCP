@@ -19,6 +19,6 @@
     "@tsconfig/svelte": "5.0.9",
     "svelte-check": "4.7.9",
     "tailwindcss": "4.3.5",
-    "vite": "8.4.0"
+    "vite": "8.4.1"
   }
 }
