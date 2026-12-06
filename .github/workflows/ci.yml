@@ -16,7 +16,7 @@ concurrency:
 jobs:
   verify:
     name: Lint, typecheck, test, build
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     timeout-minutes: 10
     steps:
       - name: Check out the repository
@@ -46,7 +46,7 @@ jobs:
   # so a deploy waits for them too.
   browser:
     name: Browser tests (Playwright)
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     timeout-minutes: 15
     steps:
       - name: Check out the repository
@@ -92,7 +92,7 @@ jobs:
   # provider, so nothing here needs an account or a secret. See packages/e2e/src/clients.
   clients:
     name: Client compatibility (${{ matrix.client }})
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     timeout-minutes: 15
     strategy:
       fail-fast: false
