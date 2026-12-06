@@ -14,7 +14,7 @@
     "zxing-wasm": "3.1.8"
   },
   "devDependencies": {
-    "@sveltejs/vite-plugin-svelte": "7.3.2",
+    "@sveltejs/vite-plugin-svelte": "7.3.3",
     "@tailwindcss/vite": "4.3.5",
     "@tsconfig/svelte": "5.0.9",
     "svelte-check": "4.7.9",
