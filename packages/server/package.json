@@ -10,7 +10,7 @@
   "dependencies": {
     "@modelcontextprotocol/server": "2.4.0",
     "@moodle-mcp/shared": "workspace:*",
-    "fflate": "0.8.3",
+    "fflate": "0.8.4",
     "hono": "4.13.23",
     "unpdf": "2.2.3",
     "zod": "4.6.7"
