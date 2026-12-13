@@ -11,7 +11,7 @@
     "@modelcontextprotocol/server": "2.5.0",
     "@moodle-mcp/shared": "workspace:*",
     "fflate": "0.8.4",
-    "hono": "5.0.0",
+    "hono": "5.0.1",
     "unpdf": "3.0.0",
     "zod": "4.6.7"
   }
