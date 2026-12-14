@@ -57,8 +57,11 @@ export const loadWithToolSearch = (request: ParsedRequest, announced: string[]):
 
 /** Moodle tools called from JavaScript run by the `execute` tool (opencode's Code Mode). */
 export function codeModeTools(protocol: Protocol): Invoker {
+  // Once the server is connected, the catalog either shows signatures (`tools.moodle.x(`) or, when it shows none
+  // of them, names the namespace as `tools["moodle"]`.
   const ready = (request: ParsedRequest) =>
-    request.tools.includes('execute') && request.text.includes(`tools.${SERVER}.`);
+    request.tools.includes('execute') &&
+    [`tools.${SERVER}.`, `tools["${SERVER}"]`].some((path) => request.text.includes(path));
   return {
     protocol,
     invoke: (request, tool, args) =>
@@ -70,7 +73,7 @@ export function codeModeTools(protocol: Protocol): Invoker {
         : undefined,
     probe: (request) =>
       request.tools.includes('execute') ? { name: 'execute', args: { code: 'return 0;' } } : undefined,
-    // The catalog shows a few tools only; the rest are reached by name all the same.
+    // The catalog shows a few tools at most; the rest are reached by name all the same.
     offered: (request) => namesIn(request.text, new RegExp(`tools\\.${SERVER}\\.([a-z_]+)\\(`, 'g')),
   };
 }
