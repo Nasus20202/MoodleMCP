@@ -63,8 +63,7 @@ export async function startWorker(options: WorkerOptions): Promise<RunningWorker
             LOG_LEVEL: 'debug',
             ...options.env,
           },
-          // @types/node 26 adds `textStream` to the global Request type, which miniflare's Request lacks.
-          outboundService: (request) => options.network.fetch(request as never),
+          outboundService: (request) => options.network.fetch(request),
           ...(ai && { serviceBindings: { AI: { name: 'workers-ai', entrypoint: 'Ai' } } }),
         },
         ...(ai
