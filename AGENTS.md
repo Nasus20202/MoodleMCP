@@ -30,7 +30,7 @@ pnpm workspaces, TypeScript throughout (Node and pnpm versions are pinned in `.n
   one). Use them for what the mock cannot know: real field shapes, error codes, permissions and what Moodle stores
   (`readonly.scenario.test.ts` diffs every table's row count around a sweep of all tools, so Moodle's background cron is
   off, `RUN_CRON_TASKS=false`, and run twice by hand after the seed). Containers are shared and only read, so
-  scenarios must not write. Drive the tools like a model: take ids from earlier answers. Extend `seed.php`
+  scenarios must not write (files run one after another: the read-only sweep counts rows and log lines). Drive the tools like a model: take ids from earlier answers. Extend `seed.php`
   for new data, and a tool needs a row in the sweep in `readonly.scenario.test.ts`. The image has no PHPUnit, so the
   generators that need it (questions, quiz responses) are replaced by Moodle's own APIs in the seed.
   Where a sandbox's proxy re-signs TLS, Moodle's start-up `composer install` fails: pass a CA bundle through

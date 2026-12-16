@@ -80,6 +80,75 @@ $fs->create_file_from_string([
     'filename' => 'syllabus.txt',
 ], "Syllabus\nFinal exam: pass mark 50 percent.\n");
 
+// More kinds of file on the same resource, built here so the seed needs no binary data: a PDF with a text
+// layer, a Word and a PowerPoint document (zip archives of XML), and a small PNG.
+$resourcefiles = [];
+$pdfobjects = [
+    '<< /Type /Catalog /Pages 2 0 R >>',
+    '<< /Type /Pages /Kids [3 0 R] /Count 1 >>',
+    '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 300 200] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>',
+    null,
+    '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>',
+];
+$pdfstream = "BT /F1 14 Tf 20 150 Td (Exam schedule) Tj 0 -20 Td (Algorithms: Monday 9:00, room 12) Tj ET";
+$pdfobjects[3] = '<< /Length ' . strlen($pdfstream) . " >>\nstream\n$pdfstream\nendstream";
+$pdf = "%PDF-1.4\n";
+$offsets = [];
+foreach ($pdfobjects as $i => $body) {
+    $offsets[] = strlen($pdf);
+    $pdf .= ($i + 1) . " 0 obj\n$body\nendobj\n";
+}
+$xref = strlen($pdf);
+$pdf .= "xref\n0 " . (count($pdfobjects) + 1) . "\n0000000000 65535 f \n";
+foreach ($offsets as $offset) {
+    $pdf .= sprintf("%010d 00000 n \n", $offset);
+}
+$pdf .= "trailer\n<< /Size " . (count($pdfobjects) + 1) . " /Root 1 0 R >>\nstartxref\n$xref\n%%EOF\n";
+$resourcefiles['exam-schedule.pdf'] = $pdf;
+
+$zip = function (array $entries): string {
+    $path = tempnam(sys_get_temp_dir(), 'seed');
+    $archive = new ZipArchive();
+    $archive->open($path, ZipArchive::OVERWRITE);
+    foreach ($entries as $name => $body) {
+        $archive->addFromString($name, $body);
+    }
+    $archive->close();
+    $bytes = file_get_contents($path);
+    unlink($path);
+    return $bytes;
+};
+$resourcefiles['reading-list.docx'] = $zip([
+    '[Content_Types].xml' => '<?xml version="1.0" encoding="UTF-8"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>',
+    '_rels/.rels' => '<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>',
+    'word/document.xml' => '<?xml version="1.0" encoding="UTF-8"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>'
+        . '<w:p><w:pPr><w:pStyle w:val="Heading1"/></w:pPr><w:r><w:t>Reading list</w:t></w:r></w:p>'
+        . '<w:p><w:r><w:t xml:space="preserve">Read </w:t></w:r><w:r><w:rPr><w:b/></w:rPr><w:t>Introduction to Algorithms</w:t></w:r><w:r><w:t xml:space="preserve"> chapters 1 &amp; 2.</w:t></w:r></w:p>'
+        . '</w:body></w:document>',
+]);
+$resourcefiles['lecture-1.pptx'] = $zip([
+    '[Content_Types].xml' => '<?xml version="1.0" encoding="UTF-8"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/ppt/presentation.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.presentation.main+xml"/><Override PartName="/ppt/slides/slide1.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slide+xml"/></Types>',
+    '_rels/.rels' => '<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="ppt/presentation.xml"/></Relationships>',
+    'ppt/presentation.xml' => '<?xml version="1.0" encoding="UTF-8"?><p:presentation xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><p:sldIdLst><p:sldId id="256" r:id="rId1"/></p:sldIdLst></p:presentation>',
+    'ppt/_rels/presentation.xml.rels' => '<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slide" Target="slides/slide1.xml"/></Relationships>',
+    'ppt/slides/slide1.xml' => '<?xml version="1.0" encoding="UTF-8"?><p:sld xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><p:cSld><p:spTree><p:sp><p:txBody><a:p><a:r><a:t>Sorting algorithms</a:t></a:r></a:p><a:p><a:r><a:t>Quicksort and mergesort</a:t></a:r></a:p></p:txBody></p:sp></p:spTree></p:cSld></p:sld>',
+]);
+$image = imagecreatetruecolor(4, 4);
+imagefill($image, 0, 0, imagecolorallocate($image, 200, 30, 30));
+ob_start();
+imagepng($image);
+$resourcefiles['red.png'] = ob_get_clean();
+foreach ($resourcefiles as $name => $bytes) {
+    $fs->create_file_from_string([
+        'contextid' => context_module::instance($resource->cmid)->id,
+        'component' => 'mod_resource',
+        'filearea' => 'content',
+        'itemid' => 0,
+        'filepath' => '/',
+        'filename' => $name,
+    ], $bytes);
+}
+
 $label = $gen->create_module('label', ['course' => $alg->id, 'section' => 1, 'intro' => '<p>Read chapter 1 before Monday.</p>']);
 $url = $gen->create_module('url', [
     'course' => $alg->id,

@@ -6,6 +6,8 @@ export default defineConfig({
     name: 'e2e-scenarios',
     include: ['src/scenarios/**/*.scenario.test.ts'],
     globalSetup: ['src/scenarios/global-setup.ts'],
+    // One Moodle serves every file, and the read-only check counts rows and log lines: files must not overlap.
+    fileParallelism: false,
     // Real Moodle answers slower than the mock.
     testTimeout: 60_000,
     // Booting two containers and installing Moodle takes a few minutes.

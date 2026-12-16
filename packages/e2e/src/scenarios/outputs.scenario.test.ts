@@ -14,7 +14,6 @@ describe('tool outputs match the seeded data', () => {
   let bob: McpClient;
   const { courses, cmids, instances, users } = s.seed;
   /** Moodle stamps rows as it creates them, a few minutes after the seed's clock was read. */
-  /** Message text as Moodle stores it, in `<p>` tags. */
   const nearSeed = (unix: number) => Math.abs(unix - s.seed.now) < 900;
 
   beforeAll(async () => {
@@ -105,6 +104,10 @@ describe('tool outputs match the seeded data', () => {
           `- resource **Syllabus** (cmid ${cmids.resource}, instance ${instances.resource})`,
           file('resource1.txt', '32 B', 'mod_resource/content', '0/'),
           file('syllabus.txt', '43 B', 'mod_resource/content', '0/'),
+          file('exam-schedule.pdf', '635 B', 'mod_resource/content', '0/'),
+          file('reading-list.docx', '974 B', 'mod_resource/content', '0/'),
+          file('lecture-1.pptx', '2 KB', 'mod_resource/content', '0/'),
+          file('red.png', '98 B', 'mod_resource/content', '0/'),
           `- label (cmid ${cmids.label}): Read chapter 1 before Monday.`,
           `- url **Visualgo** (cmid ${cmids.url}, instance ${instances.url})`,
           '  - link: https://visualgo.net/en',
@@ -231,6 +234,58 @@ describe('tool outputs match the seeded data', () => {
         next_offset: null,
         text: 'Syllabus\nFinal exam: pass mark 50 percent.\n',
       });
+    });
+  });
+
+  describe('files served by Moodle', () => {
+    /** The `fileurl` of a file of the syllabus resource, as the outline lists it. */
+    const fileUrl = async (name: string) => {
+      const outline = await text(alice, 'get_course_contents', { course_id: courses.alg });
+      const url = new RegExp(`(https:\\S+/${name.replace('.', '\\.')}\\S*)`).exec(outline)?.[1];
+      expect(url, `${name} is in the outline`).toBeDefined();
+      return url;
+    };
+
+    it('read_file extracts the text of a PDF', async () => {
+      const result = await json<Record<string, any>>(alice, 'read_file', {
+        file_url: await fileUrl('exam-schedule.pdf'),
+      });
+      expect(result).toMatchObject({
+        filename: 'exam-schedule.pdf',
+        mime_type: 'application/pdf',
+        readable: true,
+        format: 'pdf',
+        mode: 'extract',
+        next_offset: null,
+      });
+      expect(result.text).toContain('Exam schedule');
+      expect(result.text).toContain('Algorithms: Monday 9:00, room 12');
+    });
+
+    it('read_file turns a Word document into Markdown, with the heading and the bold text', async () => {
+      const result = await json<Record<string, any>>(alice, 'read_file', {
+        file_url: await fileUrl('reading-list.docx'),
+      });
+      expect(result).toMatchObject({ filename: 'reading-list.docx', format: 'docx', readable: true });
+      expect(result.text).toBe('# Reading list\n\nRead **Introduction to Algorithms** chapters 1 & 2.');
+    });
+
+    it('read_file gives the text of each slide of a PowerPoint file', async () => {
+      const result = await json<Record<string, any>>(alice, 'read_file', {
+        file_url: await fileUrl('lecture-1.pptx'),
+      });
+      expect(result).toMatchObject({ filename: 'lecture-1.pptx', format: 'pptx', readable: true });
+      expect(result.text).toContain('Sorting algorithms');
+      expect(result.text).toContain('Quicksort and mergesort');
+    });
+
+    it('read_file returns a picture as an image block with the right type', async () => {
+      const result = await alice.call('read_file', { file_url: await fileUrl('red.png') });
+      expect(result.isError).not.toBe(true);
+      const image = result.content.find((c: { type: string }) => c.type === 'image');
+      expect(image).toMatchObject({ type: 'image', mimeType: 'image/png' });
+      // The PNG signature, base64-encoded: a real picture from Moodle, not a placeholder.
+      expect(image?.data?.slice(0, 8)).toBe('iVBORw0K');
     });
   });
 
