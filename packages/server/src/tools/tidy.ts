@@ -1,3 +1,5 @@
+import { decodeEntities } from '../files/text.ts';
+
 /**
  * Clean-up of Moodle's JSON before it reaches the model. Moodle returns rendered HTML with inline scripts,
  * translation tables and base64 images that are useless to a model and can run to hundreds of kilobytes.
@@ -92,6 +94,16 @@ const saysNothing = (key: string, value: unknown) =>
   (typeof value === 'object' && value !== null && !Array.isArray(value) && Object.keys(value).length === 0);
 
 /**
+ * Fields Moodle renders for display with HTML entities in them: `gradefordisplay` ("85.00&nbsp;/&nbsp;100.00")
+ * and the `…formatted` ones such as `rangeformatted` ("0&ndash;100"). They are plain text, so a model should
+ * see the characters, not the entities.
+ */
+const FORMATTED_KEY = /^gradefordisplay$|formatted$/;
+
+const plainText = (value: unknown): unknown =>
+  typeof value === 'string' ? decodeEntities(value) : slimMoodle(value);
+
+/**
  * Drops from a Moodle result what says nothing: fields that are null, an empty string, an empty object or
  * empty `warnings` (`lang: null`, `warnings: []`), and the {@link NOISE_KEY} fields. Other empty lists, a zero and a
  * false stay, because `quizzes: []`, `visible: 0` and a grade of 0 are facts. Items of a list are kept as they are,
@@ -103,7 +115,7 @@ export function slimMoodle(value: unknown): unknown {
   return Object.fromEntries(
     Object.entries(value)
       .filter(([key]) => !NOISE_KEY.test(key))
-      .map(([key, item]) => [key, slimMoodle(item)] as const)
+      .map(([key, item]) => [key, FORMATTED_KEY.test(key) ? plainText(item) : slimMoodle(item)] as const)
       .filter(([key, item]) => !saysNothing(key, item)),
   );
 }

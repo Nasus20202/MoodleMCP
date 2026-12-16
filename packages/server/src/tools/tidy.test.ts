@@ -113,3 +113,15 @@ describe('slimMoodle', () => {
     expect(slimMoodle(null)).toBeNull();
   });
 });
+
+describe('slimMoodle display fields', () => {
+  it('turns the entities of formatted grades into characters', () => {
+    expect(
+      slimMoodle({
+        gradefordisplay: '85.00&nbsp;/&nbsp;100.00',
+        rangeformatted: '0&ndash;100',
+        intro: '<p>a&nbsp;b</p>',
+      }),
+    ).toEqual({ gradefordisplay: '85.00 / 100.00', rangeformatted: '0–100', intro: '<p>a&nbsp;b</p>' });
+  });
+});

@@ -1,5 +1,6 @@
 import * as z from 'zod/v4';
 
+import { htmlToMarkdown } from '../files/html-markdown.ts';
 import { MoodleFunction } from '../moodle/functions.ts';
 import { defineCustomTool, renderResult } from './define.ts';
 import { ToolName } from './names.ts';
@@ -156,7 +157,8 @@ const member = (m: Member) => ({ id: m.id, fullname: m.fullname });
 const message = (m: Message) => ({
   id: m.id,
   useridfrom: m.useridfrom,
-  text: m.text,
+  // Moodle sends the text as HTML (`<p>…</p>`); every other tool gives Markdown.
+  text: typeof m.text === 'string' ? htmlToMarkdown(m.text).trim() : m.text,
   timecreated: m.timecreated,
 });
 

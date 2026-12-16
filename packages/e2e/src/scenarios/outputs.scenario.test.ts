@@ -15,7 +15,6 @@ describe('tool outputs match the seeded data', () => {
   const { courses, cmids, instances, users } = s.seed;
   /** Moodle stamps rows as it creates them, a few minutes after the seed's clock was read. */
   /** Message text as Moodle stores it, in `<p>` tags. */
-  const plain = (html: unknown) => String(html).replace(/<[^>]+>/g, '');
   const nearSeed = (unix: number) => Math.abs(unix - s.seed.now) < 900;
 
   beforeAll(async () => {
@@ -282,7 +281,7 @@ describe('tool outputs match the seeded data', () => {
         'My answers: quicksort, mergesort.',
       );
       expect(status.feedback.grade).toMatchObject({ grade: '85.00000', grader: users.tina.id });
-      expect(status.feedback.gradefordisplay).toMatch(/^85\.00.*100\.00$/);
+      expect(status.feedback.gradefordisplay).toBe('85.00 / 100.00');
       expect(JSON.stringify(status.feedback.plugins)).toContain('Good work, Alice.');
     });
 
@@ -314,6 +313,7 @@ describe('tool outputs match the seeded data', () => {
         gradeformatted: '85.00',
         grademin: 0,
         grademax: 100,
+        rangeformatted: '0–100',
         percentageformatted: '85.00 %',
         feedback: 'Good work, Alice.',
       });
@@ -654,7 +654,7 @@ describe('tool outputs match the seeded data', () => {
       );
       const chat = conversations.find((c) => c.id === instances.conversation);
       expect(chat?.last_messages).toHaveLength(1);
-      expect(plain(chat?.last_messages[0].text)).toBe('Same here, see you on Monday.');
+      expect(chat?.last_messages[0].text).toBe('Same here, see you on Monday.');
       expect(chat).toMatchObject({
         type: 'individual',
         member_count: 2,
@@ -678,7 +678,7 @@ describe('tool outputs match the seeded data', () => {
       }>(alice, 'get_conversation_messages', { conversation_id: instances.conversation });
       expect(page.members).toHaveLength(2);
       expect(page.next_offset).toBeNull();
-      expect(page.messages.map((m) => [m.useridfrom, plain(m.text), m.timecreated])).toEqual([
+      expect(page.messages.map((m) => [m.useridfrom, m.text, m.timecreated])).toEqual([
         [users.bob.id, 'Same here, see you on Monday.', s.seed.now - 600 + 120],
         [users.alice.id, 'Almost, quicksort is left.', s.seed.now - 600 + 60],
         [users.bob.id, 'Did you finish problem set 1?', s.seed.now - 600],
@@ -692,7 +692,7 @@ describe('tool outputs match the seeded data', () => {
           limit: 2,
         },
       );
-      expect(first.messages.map((m) => plain(m.text))).toEqual([
+      expect(first.messages.map((m) => m.text)).toEqual([
         'Same here, see you on Monday.',
         'Almost, quicksort is left.',
       ]);
@@ -706,7 +706,7 @@ describe('tool outputs match the seeded data', () => {
           offset: 2,
         },
       );
-      expect(rest.messages.map((m) => plain(m.text))).toEqual(['Did you finish problem set 1?']);
+      expect(rest.messages.map((m) => m.text)).toEqual(['Did you finish problem set 1?']);
       expect(rest.next_offset).toBeNull();
     });
 
