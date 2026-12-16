@@ -188,7 +188,7 @@ const CASES: ToolCase[] = [
     tool: 'get_upcoming_events',
     args: {},
     fn: 'core_calendar_get_calendar_upcoming_view',
-    // No icon, edit link or course summary; the description is Markdown.
+    // No icon, edit link or course summary, nor the page's dropdown and date; the description is Markdown.
     expected: {
       events: [
         {
@@ -199,8 +199,6 @@ const CASES: ToolCase[] = [
           course: { id: COURSE_ALG, shortname: 'ALG' },
         },
       ],
-      daynames: [],
-      defaulteventcontext: 1,
     },
   },
   {
@@ -213,7 +211,7 @@ const CASES: ToolCase[] = [
           id: 900,
           name: 'Homework 1 is due',
           modulename: 'assign',
-          instance: IDS.assign,
+          cmid: IDS.cmidAssign,
           timestart: 1_762_000_000,
           description: 'Hand in **by Friday**.',
           course: { id: COURSE_ALG, fullname: 'Algorithms', shortname: 'ALG' },

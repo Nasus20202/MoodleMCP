@@ -337,7 +337,6 @@ const EVENT_FIELDS = [
   'name',
   'eventtype',
   'modulename',
-  'instance',
   'timestart',
   'timeduration',
   'overdue',
@@ -347,9 +346,12 @@ const EVENT_FIELDS = [
 /** An event without its icon, edit links, formatted copies of its time and the whole course record it sits in. */
 function pickEvent(event: unknown): unknown {
   if (!isFields(event)) return event;
-  const { course, action, description } = event;
+  const { course, action, description, modulename, instance } = event;
   return {
     ...pick(event, EVENT_FIELDS),
+    // Moodle's calendar calls the course-module id `instance`, unlike every other tool, where it is the activity's
+    // own id. Say what it is, so that it is not passed to a tool that takes the activity id.
+    ...(modulename !== undefined && instance !== undefined ? { cmid: instance } : {}),
     ...(description === undefined ? {} : { description: briefHtml(description, 500) }),
     ...(isFields(course) ? { course: pick(course, ['id', 'fullname', 'shortname']) } : {}),
     ...(isFields(action) ? { action: pick(action, ['name', 'url', 'actionable']) } : {}),
@@ -357,7 +359,11 @@ function pickEvent(event: unknown): unknown {
 }
 
 /** The `events` of a calendar result (`get_course_events`, `get_upcoming_events`), each as {@link pickEvent}. */
-export const pickEvents = (result: unknown): unknown => mapList(result, 'events', pickEvent);
+export function pickEvents(result: unknown): unknown {
+  const mapped = mapList(result, 'events', pickEvent);
+  // The upcoming view also sends the page's course dropdown as HTML, today's date and its own settings.
+  return isFields(mapped) ? pick(mapped, ['events', 'firstid', 'lastid']) : mapped;
+}
 
 const GRADE_FIELDS = [
   'id',
