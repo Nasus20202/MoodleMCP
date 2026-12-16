@@ -85,21 +85,32 @@ describe('every tool leaves Moodle as it found it', () => {
     await callEveryTool(alice);
     const before = await counts();
     const unread = () => s.sql(`select count(*) from mdl_notifications where timeread is null`);
-    const views = () => s.sql(`select count(*) from mdl_logstore_standard_log where action = 'viewed'`);
     const lastLog = () => s.sql(`select coalesce(max(id), 0) from mdl_logstore_standard_log`);
-    const [unreadBefore, viewsBefore, logBefore] = [await unread(), await views(), await lastLog()];
+    const [unreadBefore, logBefore] = [await unread(), await lastLog()];
 
     await callEveryTool(alice);
 
     const after = await counts();
     const changed = [...after].filter(([table, n]) => before.get(table) !== n).map(([table]) => table);
-    // The one thing Moodle writes for a web service call is its own log entry of the call.
+    // Moodle logs each web service call. Its own mod_assign_get_submission_status also logs that the
+    // student looked at graded feedback; that is a log line, not a change to what the student has read.
     expect(changed).toEqual(['mdl_logstore_standard_log']);
     expect(
-      await s.sql(`select distinct eventname from mdl_logstore_standard_log where id > ${logBefore}`),
-    ).toBe(String.raw`\core\event\webservice_function_called`);
+      await s.sql(
+        `select distinct eventname from mdl_logstore_standard_log where id > ${logBefore} order by 1`,
+      ),
+    ).toBe(
+      String.raw`\core\event\webservice_function_called` +
+        '\n' +
+        String.raw`\mod_assign\event\feedback_viewed`,
+    );
     expect(await unread()).toBe(unreadBefore);
-    expect(await views()).toBe(viewsBefore);
+    // Nothing is marked as viewed except that one feedback log line per call.
+    expect(
+      await s.sql(
+        `select count(*) from mdl_logstore_standard_log where action = 'viewed' and id > ${logBefore} and eventname <> '\\mod_assign\\event\\feedback_viewed'`,
+      ),
+    ).toBe('0');
   });
 
   it('only ever calls web service functions the Worker allows', async () => {

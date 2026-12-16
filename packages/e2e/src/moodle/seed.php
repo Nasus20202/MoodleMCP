@@ -10,6 +10,8 @@ require_once($CFG->libdir . '/testing/generator/lib.php');
 require_once($CFG->dirroot . '/mod/quiz/locallib.php');
 require_once($CFG->libdir . '/gradelib.php');
 require_once($CFG->dirroot . '/calendar/lib.php');
+require_once($CFG->dirroot . '/mod/choice/lib.php');
+require_once($CFG->dirroot . '/mod/assign/locallib.php');
 
 global $DB, $USER;
 
@@ -78,8 +80,8 @@ $fs->create_file_from_string([
     'filename' => 'syllabus.txt',
 ], "Syllabus\nFinal exam: pass mark 50 percent.\n");
 
-$gen->create_module('label', ['course' => $alg->id, 'section' => 1, 'intro' => '<p>Read chapter 1 before Monday.</p>']);
-$gen->create_module('url', [
+$label = $gen->create_module('label', ['course' => $alg->id, 'section' => 1, 'intro' => '<p>Read chapter 1 before Monday.</p>']);
+$url = $gen->create_module('url', [
     'course' => $alg->id,
     'section' => 1,
     'name' => 'Visualgo',
@@ -94,6 +96,7 @@ $assign = $gen->create_module('assign', [
     'duedate' => $now + 7 * DAYSECS,
     'assignsubmission_onlinetext_enabled' => 1,
     'assignsubmission_file_enabled' => 0,
+    'assignfeedback_comments_enabled' => 1,
     'grade' => 100,
 ]);
 $assigngen = $gen->get_plugin_generator('mod_assign');
@@ -102,8 +105,33 @@ $assigngen->create_submission([
     'cmid' => $assign->cmid,
     'onlinetext' => 'My answers: quicksort, mergesort.',
 ]);
-$assignitem = grade_item::fetch(['itemtype' => 'mod', 'itemmodule' => 'assign', 'iteminstance' => $assign->id]);
-$assignitem->update_final_grade($alice->id, 85, 'test', 'Good work, Alice.');
+// Alice hands it in, then Tina grades it with a comment: the way a real course produces these rows.
+[$assigncourse, $assigncm] = get_course_and_cm_from_cmid($assign->cmid, 'assign');
+\core\session\manager::set_user($alice);
+(new assign(context_module::instance($assign->cmid), $assigncm, $assigncourse))
+    ->submit_for_grading((object) ['userid' => $alice->id], []);
+\core\session\manager::set_user($tina);
+(new assign(context_module::instance($assign->cmid), $assigncm, $assigncourse))->save_grade($alice->id, (object) [
+    'grade' => 85,
+    'attemptnumber' => -1,
+    'addattempt' => 0,
+    'workflowstate' => '',
+    'applytoall' => 0,
+    'assignfeedbackcomments_editor' => ['text' => 'Good work, Alice.', 'format' => FORMAT_HTML],
+]);
+\core\session\manager::set_user(get_admin());
+
+// A second assignment nobody has handed in: it stays an open deadline in the calendar.
+$assign2 = $gen->create_module('assign', [
+    'course' => $alg->id,
+    'section' => 2,
+    'name' => 'Problem set 2',
+    'intro' => '<p>Implement heapsort.</p>',
+    'duedate' => $now + 14 * DAYSECS,
+    'assignsubmission_onlinetext_enabled' => 1,
+    'assignsubmission_file_enabled' => 0,
+    'grade' => 100,
+]);
 
 // A quiz with one question and a finished attempt by Alice.
 $quizgen = $gen->get_plugin_generator('mod_quiz');
@@ -146,12 +174,12 @@ $attempt = $quizgen->create_attempt($quiz->id, $alice->id);
 // The generator's submit_responses() is for PHPUnit only: answer "true" through the attempt API.
 $attemptobj = \mod_quiz\quiz_attempt::create($attempt->id);
 $qa = $attemptobj->get_question_attempt(1);
-$attemptobj->process_submitted_actions($now, false, [
+$attemptobj->process_submitted_actions(time(), false, [
     $qa->get_qt_field_name('answer') => '1',
     $qa->get_control_field_name('sequencecheck') => (string) $qa->get_sequence_check_count(),
 ]);
-$attemptobj->process_submit($now, false);
-$attemptobj->process_grade_submission($now);
+$attemptobj->process_submit(time(), false);
+$attemptobj->process_grade_submission(time());
 \core\session\manager::set_user(get_admin());
 
 $forum = $gen->create_module('forum', [
@@ -183,7 +211,7 @@ $gen->get_plugin_generator('mod_glossary')->create_content($glossary, [
     'approved' => 1,
 ]);
 
-$gen->create_module('choice', [
+$choice = $gen->create_module('choice', [
     'course' => $alg->id,
     'section' => 3,
     'name' => 'Preferred exam slot',
@@ -192,23 +220,40 @@ $gen->create_module('choice', [
     'publish' => 1,
 ]);
 
+// Alice votes for the morning slot.
+$morning = $DB->get_field('choice_options', 'id', ['choiceid' => $choice->id, 'text' => 'Morning'], MUST_EXIST);
+[$choicecourse, $choicecm] = get_course_and_cm_from_cmid($choice->cmid, 'choice');
+choice_user_submit_response($morning, $DB->get_record('choice', ['id' => $choice->id], '*', MUST_EXIST), $alice->id, $choicecourse, $choicecm);
+
 $lesson = $gen->create_module('lesson', ['course' => $alg->id, 'section' => 3, 'name' => 'Recursion lesson']);
 $gen->get_plugin_generator('mod_lesson')->create_content($lesson, ['title' => 'What is recursion?', 'contents' => 'See: recursion.']);
-$gen->create_module('feedback', ['course' => $alg->id, 'section' => 3, 'name' => 'Course feedback', 'publish_stats' => 1]);
+$feedback = $gen->create_module('feedback', ['course' => $alg->id, 'section' => 3, 'name' => 'Course feedback', 'publish_stats' => 1]);
+
+// A page long enough to read in several chunks: numbered lines, so that a gap or a repeat shows.
+$longpage = $gen->create_module('page', [
+    'course' => $alg->id,
+    'section' => 3,
+    'name' => 'Course reader',
+    'content' => implode('', array_map(
+        fn ($n) => sprintf('<p>Line %03d: the quick brown fox jumps over the lazy dog.</p>', $n),
+        range(1, 60),
+    )),
+    'contentformat' => FORMAT_HTML,
+]);
 
 $wiki = $gen->create_module('wiki', ['course' => $alg->id, 'section' => 3, 'name' => 'Class notes', 'wikimode' => 'collaborative']);
 $gen->get_plugin_generator('mod_wiki')->create_first_page($wiki, ['title' => 'Class notes', 'content' => '<p>Notes on sorting.</p>']);
 
 // --- Databases ----------------------------------------------------------------------------------------------------
 
-$gen->create_module('page', [
+$dbpage = $gen->create_module('page', [
     'course' => $db->id,
     'section' => 1,
     'name' => 'Databases handbook',
     'content' => '<p>Normal forms: 1NF, 2NF, 3NF.</p>',
     'contentformat' => FORMAT_HTML,
 ]);
-$gen->create_module('forum', ['course' => $db->id, 'section' => 1, 'name' => 'Database questions', 'type' => 'general']);
+$dbforum = $gen->create_module('forum', ['course' => $db->id, 'section' => 1, 'name' => 'Database questions', 'type' => 'general']);
 
 $gen->create_module('page', [
     'course' => $private->id,
@@ -254,6 +299,8 @@ calendar_event::create((object) [
 cache_helper::purge_all();
 
 echo 'SEED ' . json_encode([
+    // The clock the seed used, so tests can check dates against it.
+    'now' => $now,
     'users' => [
         'alice' => ['id' => (int) $alice->id],
         'bob' => ['id' => (int) $bob->id],
@@ -261,11 +308,44 @@ echo 'SEED ' . json_encode([
     ],
     'password' => $PASSWORD,
     'courses' => ['alg' => (int) $alg->id, 'db' => (int) $db->id, 'private' => (int) $private->id],
+    // Course module ids (what get_page and get_course_module take).
     'cmids' => [
         'page' => (int) $page->cmid,
         'resource' => (int) $resource->cmid,
+        'label' => (int) $label->cmid,
+        'url' => (int) $url->cmid,
         'assign' => (int) $assign->cmid,
         'quiz' => (int) $quiz->cmid,
         'forum' => (int) $forum->cmid,
+        'glossary' => (int) $glossary->cmid,
+        'choice' => (int) $choice->cmid,
+        'lesson' => (int) $lesson->cmid,
+        'feedback' => (int) $feedback->cmid,
+        'wiki' => (int) $wiki->cmid,
+        'assign2' => (int) $assign2->cmid,
+        'longPage' => (int) $longpage->cmid,
+        'dbPage' => (int) $dbpage->cmid,
+        'dbForum' => (int) $dbforum->cmid,
+    ],
+    // Activity instance ids (what the per-type tools take).
+    'instances' => [
+        'page' => (int) $page->id,
+        'resource' => (int) $resource->id,
+        'url' => (int) $url->id,
+        'assign2' => (int) $assign2->id,
+        'longPage' => (int) $longpage->id,
+        'dbPage' => (int) $dbpage->id,
+        'dbForum' => (int) $dbforum->id,
+        'assign' => (int) $assign->id,
+        'quiz' => (int) $quiz->id,
+        'attempt' => (int) $attempt->id,
+        'forum' => (int) $forum->id,
+        'discussion' => (int) $discussion->id,
+        'glossary' => (int) $glossary->id,
+        'choice' => (int) $choice->id,
+        'lesson' => (int) $lesson->id,
+        'feedback' => (int) $feedback->id,
+        'wiki' => (int) $wiki->id,
+        'conversation' => (int) $conversation->id,
     ],
 ]) . "\n";

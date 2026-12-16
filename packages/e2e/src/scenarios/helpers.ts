@@ -34,3 +34,18 @@ export async function text(
   if (result.isError) throw new Error(`${tool} reported an error: ${textOf(result)}`);
   return textOf(result);
 }
+
+/** Calls a tool that must succeed and parses its JSON text. */
+export async function json<T = unknown>(
+  client: McpClient,
+  tool: string,
+  args: Record<string, unknown> = {},
+): Promise<T> {
+  return JSON.parse(await text(client, tool, args)) as T;
+}
+
+/** A Unix time as the outline prints it: `2026-12-23 09:05 UTC`. */
+export const utc = (unix: number): string =>
+  `${new Date(unix * 1000).toISOString().slice(0, 16).replace('T', ' ')} UTC`;
+
+export const DAY = 86_400;

@@ -70,7 +70,7 @@ describe('a student catches up on the week', () => {
       lastattempt: { submission: { status: string; plugins: { editorfields?: { text: string }[] }[] } };
       feedback: { gradefordisplay: string };
     };
-    expect(status.lastattempt.submission.status).toBe('draft');
+    expect(status.lastattempt.submission.status).toBe('submitted');
     expect(JSON.stringify(status.lastattempt.submission.plugins)).toContain('quicksort, mergesort');
     expect(status.feedback.gradefordisplay).toContain('85.00');
 
@@ -87,13 +87,14 @@ describe('a student catches up on the week', () => {
     expect(upcoming.events.map((e) => e.name).sort()).toEqual([
       'Algorithms guest lecture',
       'Problem set 1 is due',
+      'Problem set 2 is due',
     ]);
 
     const course = JSON.parse(await text(alice, 'get_course_events', { course_id: algId })) as {
       events: { name: string; modulename?: string }[];
     };
     expect(course.events).toContainEqual(
-      expect.objectContaining({ name: 'Problem set 1 is due', modulename: 'assign' }),
+      expect.objectContaining({ name: 'Problem set 2 is due', modulename: 'assign' }),
     );
   });
 
