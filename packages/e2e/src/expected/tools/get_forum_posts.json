@@ -1,0 +1,36 @@
+{
+  "posts": [
+    {
+      "id": 1201,
+      "discussionid": 12,
+      "subject": "Exam date",
+      "author": {
+        "fullname": "Prof. Turing"
+      },
+      "message": "<p>The exam is on 20 January.</p>",
+      "attachments": [
+        {
+          "type": "file",
+          "filename": "notes.txt",
+          "filepath": "/",
+          "filesize": 37,
+          "fileurl": "https://moodle.example.edu/2025/webservice/pluginfile.php/301/mod_resource/content/1/notes.txt",
+          "mimetype": "text/plain",
+          "timemodified": 1760000000
+        }
+      ]
+    },
+    {
+      "id": 1202,
+      "discussionid": 12,
+      "subject": "Re: Exam date",
+      "author": {
+        "fullname": "Alice Anderson"
+      },
+      "message": "<p>Thank you!</p>",
+      "attachments": []
+    }
+  ],
+  "forumid": 3,
+  "courseid": 101
+}

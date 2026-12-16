@@ -1,0 +1,17 @@
+{
+  "usergrades": [
+    {
+      "courseid": 101,
+      "userid": 42,
+      "gradeitems": [
+        {
+          "id": 1,
+          "itemname": "Homework 1",
+          "gradeformatted": "8.50",
+          "percentageformatted": "85 %",
+          "feedback": "Well *done*"
+        }
+      ]
+    }
+  ]
+}

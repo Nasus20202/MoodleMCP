@@ -1,0 +1,11 @@
+{
+  "notifications": [
+    {
+      "id": 5000,
+      "subject": "Your grade for Homework 1 is available",
+      "timecreated": 1761600000,
+      "read": false
+    }
+  ],
+  "unreadcount": 1
+}

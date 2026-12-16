@@ -1,0 +1,16 @@
+{
+  "quizzes": [
+    {
+      "id": 9,
+      "coursemodule": 2010,
+      "course": 101,
+      "name": "Sorting quiz",
+      "timeopen": 1761000000,
+      "timeclose": 1762500000,
+      "timelimit": 1800,
+      "attempts": 2,
+      "grade": 10,
+      "intro": "Be **quick**."
+    }
+  ]
+}

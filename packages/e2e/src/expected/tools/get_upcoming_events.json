@@ -1,0 +1,14 @@
+{
+  "events": [
+    {
+      "id": 900,
+      "name": "Homework 1 is due",
+      "timestart": 1762000000,
+      "description": "Hand in **by Friday**.",
+      "course": {
+        "id": 101,
+        "shortname": "ALG"
+      }
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+[
+  {
+    "id": 101,
+    "shortname": "ALG",
+    "fullname": "Algorithms",
+    "visible": 1,
+    "startdate": 1759000000,
+    "enddate": 1780000000
+  },
+  {
+    "id": 102,
+    "shortname": "DB",
+    "fullname": "Databases",
+    "visible": 1,
+    "startdate": 1759000000,
+    "enddate": 1780000000
+  }
+]

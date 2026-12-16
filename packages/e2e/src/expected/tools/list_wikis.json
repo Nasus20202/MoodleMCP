@@ -1,0 +1,11 @@
+{
+  "wikis": [
+    {
+      "id": 4,
+      "coursemodule": 2006,
+      "course": 101,
+      "name": "Class wiki",
+      "firstpagetitle": "Home"
+    }
+  ]
+}

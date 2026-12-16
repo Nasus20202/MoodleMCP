@@ -1,0 +1,24 @@
+{
+  "events": [
+    {
+      "id": 900,
+      "name": "Homework 1 is due",
+      "modulename": "assign",
+      "timestart": 1762000000,
+      "cmid": 2001,
+      "description": "Hand in **by Friday**.",
+      "course": {
+        "id": 101,
+        "fullname": "Algorithms",
+        "shortname": "ALG"
+      },
+      "action": {
+        "name": "addsubmission",
+        "url": "https://moodle.example.edu/2025/mod/assign/view.php?id=2001",
+        "actionable": true
+      }
+    }
+  ],
+  "firstid": 900,
+  "lastid": 900
+}

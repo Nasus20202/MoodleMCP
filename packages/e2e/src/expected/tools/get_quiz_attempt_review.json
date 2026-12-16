@@ -1,0 +1,20 @@
+{
+  "grade": "7.00000",
+  "attempt": {
+    "id": 55,
+    "quiz": 9,
+    "userid": 42,
+    "state": "finished",
+    "sumgrades": 7,
+    "timefinish": 1761100000
+  },
+  "questions": [
+    {
+      "slot": 1,
+      "type": "multichoice",
+      "status": "Correct",
+      "mark": "1.00",
+      "html": "<div>Which sort is stable?</div>"
+    }
+  ]
+}
