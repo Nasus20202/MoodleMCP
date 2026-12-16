@@ -18,24 +18,23 @@ describe('assignments, grades and the calendar', () => {
   });
 
   // Runs first: Moodle makes the student's empty record the first time it is asked about an assignment she has not
-  // started, and notes when it first synced her enrolments. Those and the log line are all the call writes.
+  // started. Besides that it writes its log and, if the student's enrolments were not synced yet, a note of when.
   it('get_submission_status on an unstarted assignment adds one empty record and nothing else but bookkeeping', async () => {
     const sql = (query: string) => s.sql(query);
-    const preferences = () => sql(`select coalesce(string_agg(name, ','), '') from mdl_user_preferences`);
-    const [before, preferencesBefore] = [await tableCounts(sql), await preferences()];
+    const before = await tableCounts(sql);
     const status = await json<{ lastattempt: { submission?: unknown } }>(alice, 'get_submission_status', {
       assign_id: instances.assign2,
     });
     expect(status.lastattempt.submission).toBeUndefined();
-    expect(changedTables(before, await tableCounts(sql))).toEqual([
+    const changed = changedTables(before, await tableCounts(sql));
+    expect(changed).toContain('mdl_assign_submission');
+    expect(changed.filter((t) => t !== 'mdl_user_preferences')).toEqual([
       'mdl_assign_submission',
       'mdl_logstore_standard_log',
-      'mdl_user_preferences',
     ]);
     expect(
       await sql(`select status from mdl_assign_submission where assignment = ${instances.assign2}`),
     ).toBe('new');
-    expect((await preferences()).replace(preferencesBefore, '')).toContain('last_time_enrolments_synced');
   });
 
   it('list_assignments gives both assignments with their due dates and maximum grade', async () => {
