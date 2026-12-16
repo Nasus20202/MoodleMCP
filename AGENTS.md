@@ -23,6 +23,18 @@ pnpm workspaces, TypeScript throughout (Node and pnpm versions are pinned in `.n
   through its terminal UI by `claude-login.py`, which needs python3).
   Rows are `drivers.ts` entries; they are skipped when the CLI is not installed unless `E2E_REQUIRE_CLIENTS` is set.
   A new tool needs no change there; add a `CASES` row only to cover a new kind of result.
+  Scenario tests (`src/scenarios/*.scenario.test.ts`, `pnpm test:scenarios`, needs Docker) run the same Worker against a
+  real Moodle: PostgreSQL and `erseco/alpine-moodle` containers (`src/moodle/docker.ts`), filled by `src/moodle/seed.php`
+  through Moodle's own data generators. The Worker still sees `https://moodle.example.edu`; `ContainerNetwork` forwards
+  that host to the container's loopback port (with `node:http`: `fetch` cannot set `Host`, and Moodle redirects any other
+  one). Use them for what the mock cannot know: real field shapes, error codes, permissions and what Moodle stores
+  (`readonly.scenario.test.ts` diffs every table's row count around a sweep of all tools, so Moodle's background cron is
+  off, `RUN_CRON_TASKS=false`, and run twice by hand after the seed). Containers are shared and only read, so
+  scenarios must not write. Drive the tools like a model: take ids from earlier answers. Extend `seed.php`
+  for new data, and a tool needs a row in the sweep in `readonly.scenario.test.ts`. The image has no PHPUnit, so the
+  generators that need it (questions, quiz responses) are replaced by Moodle's own APIs in the seed.
+  Where a sandbox's proxy re-signs TLS, Moodle's start-up `composer install` fails: pass a CA bundle through
+  `E2E_MOODLE_DOCKER_ARGS` (extra `docker run` arguments for the Moodle container).
 - `wrangler.jsonc`: `/mcp`, `/api/*`, `/oauth/*` and `/.well-known/*` run the Worker first; everything else is an asset.
 
 ## Commands
@@ -31,6 +43,7 @@ pnpm workspaces, TypeScript throughout (Node and pnpm versions are pinned in `.n
 pnpm check     # ESLint + Prettier + typecheck + tests: run before finishing any change
 pnpm format    # eslint --fix and prettier --write
 pnpm test:clients  # real coding-agent CLIs against the Worker; not part of check
+pnpm test:scenarios  # scenarios against a real Moodle in Docker; not part of check
 pnpm types     # regenerate packages/server/worker-configuration.d.ts after editing wrangler.jsonc
                # (move .dev.vars away first: wrangler adds its secrets to the types, which CI does not have)
 pnpm run deploy  # not `pnpm deploy`, which is a different built-in command

@@ -152,3 +152,21 @@ jobs:
 
       - name: Run the client matrix
         run: pnpm run test:clients
+
+  # Scenarios against a real Moodle in Docker (PostgreSQL + the Moodle image), seeded with a small school. The
+  # Worker runs as in the other e2e tests; only its outbound network differs. See packages/e2e/src/scenarios.
+  scenarios:
+    name: Scenarios (real Moodle in Docker)
+    runs-on: ubuntu-26.04
+    timeout-minutes: 20
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up pnpm and Node, install dependencies
+        uses: ./.github/actions/setup
+
+      - name: Run the scenarios
+        run: pnpm run test:scenarios

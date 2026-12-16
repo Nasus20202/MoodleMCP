@@ -20,6 +20,7 @@
     "test": "vitest run",
     "test:browser": "pnpm --filter @moodle-mcp/e2e test:browser",
     "test:clients": "pnpm --filter @moodle-mcp/e2e test:clients",
+    "test:scenarios": "pnpm --filter @moodle-mcp/e2e test:scenarios",
     "lint": "eslint . && prettier --check .",
     "format": "eslint --fix . && prettier --write .",
     "check": "pnpm lint && pnpm typecheck && pnpm test"

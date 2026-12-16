@@ -7,7 +7,8 @@
     "test": "vitest run",
     "test:browser": "playwright test",
     "typecheck": "tsc -p tsconfig.json",
-    "test:clients": "vitest run --config vitest.clients.config.ts"
+    "test:clients": "vitest run --config vitest.clients.config.ts",
+    "test:scenarios": "vitest run --config vitest.scenarios.config.ts"
   },
   "devDependencies": {
     "@playwright/test": "1.66.0",

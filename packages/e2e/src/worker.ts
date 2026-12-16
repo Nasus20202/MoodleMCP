@@ -2,7 +2,6 @@ import { convertV4MiniflareOptions, Miniflare } from 'miniflare';
 
 import { AI_WORKER_SCRIPT, type MockAi } from './mock/ai.ts';
 import { SITE_URL } from './mock/data.ts';
-import type { MockNetwork } from './mock/moodle.ts';
 
 const COMPATIBILITY_DATE = '2026-10-12';
 
@@ -14,10 +13,15 @@ export interface LogLine {
   [field: string]: unknown;
 }
 
+/** Where the Worker's outbound requests go: the mock network, or a real Moodle in a container. */
+export interface Outbound {
+  fetch(request: Request): Promise<Response>;
+}
+
 export interface WorkerOptions {
   /** Directory holding the bundled Worker, from the `bundleDir` provided by the global setup. */
   bundleDir: string;
-  network: MockNetwork;
+  network: Outbound;
   /** Environment bindings, as in wrangler.jsonc; merged over the defaults. */
   env?: Record<string, string>;
   /** Stands in for the `AI` binding; without it the Worker has none, as under `wrangler dev --local`. */
@@ -41,7 +45,7 @@ export interface RunningWorker {
 
 /**
  * Runs the bundled Worker in workerd (the Cloudflare runtime) with its outbound network replaced by
- * `network`: every request the Worker makes to a Moodle site lands in the mock.
+ * `network`: every request the Worker makes to a Moodle site lands there.
  */
 export async function startWorker(options: WorkerOptions): Promise<RunningWorker> {
   const raw: string[] = [];
