@@ -1,0 +1,33 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "text": "Morning",
+      "maxanswer": 0,
+      "userresponses": [
+        {
+          "userid": 3,
+          "fullname": "Alice Anderson",
+          "answerid": 1,
+          "timemodified": "@seeded"
+        }
+      ],
+      "numberofuser": 1,
+      "percentageamount": 100
+    },
+    {
+      "id": 2,
+      "text": "Afternoon",
+      "maxanswer": 0,
+      "userresponses": [],
+      "numberofuser": 0,
+      "percentageamount": 0
+    }
+  ],
+  "userresponse": [
+    {
+      "optionid": 1,
+      "text": "Morning"
+    }
+  ]
+}

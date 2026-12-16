@@ -428,7 +428,8 @@ export const COURSE_DATA: Record<number, CourseData> = {
         id: 900,
         name: 'Homework 1 is due',
         modulename: 'assign',
-        instance: IDS.assign,
+        // As in real Moodle, whose calendar sends the course-module id under this name.
+        instance: IDS.cmidAssign,
         timestart: 1_762_000_000,
         description: '<p>Hand in <b>by Friday</b>.</p>',
         descriptionformat: 1,
@@ -579,6 +580,10 @@ export const UPCOMING = {
   ],
   daynames: [],
   defaulteventcontext: 1,
+  // What the real upcoming view also sends: the page's course dropdown and the date.
+  filter_selector:
+    '<label for="calendar-course-filter">List of courses</label><select><option>All courses</option></select>',
+  date: { seconds: 7, minutes: 9, hours: 9, timestamp: 1_762_000_000 },
 };
 
 export const GRADE_ITEMS = {

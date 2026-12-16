@@ -1,0 +1,15 @@
+{
+  "total": 1,
+  "offset": 0,
+  "next_offset": null,
+  "participants": [
+    {
+      "id": 3,
+      "fullname": "Alice Anderson",
+      "email": "alice@example.test",
+      "roles": [
+        "student"
+      ]
+    }
+  ]
+}

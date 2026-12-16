@@ -1,0 +1,17 @@
+{
+  "notifications": [
+    {
+      "id": 3,
+      "useridfrom": 5,
+      "subject": "Welcome to Databases",
+      "fullmessage": "Hi Bob, you are enrolled in the course Databases.",
+      "contexturl": "https://moodle.example.edu/course/view.php?id=3",
+      "contexturlname": "Databases",
+      "timecreated": "@seeded",
+      "read": false,
+      "component": "moodle",
+      "eventtype": "enrolcoursewelcomemessage"
+    }
+  ],
+  "unreadcount": 1
+}

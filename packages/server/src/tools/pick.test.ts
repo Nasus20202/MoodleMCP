@@ -112,6 +112,22 @@ describe('pickQuizzes', () => {
   });
 });
 
+describe('pickEvents page furniture', () => {
+  it('drops what the upcoming view sends besides the events: dropdown HTML, date, settings', () => {
+    const view = {
+      events: [],
+      firstid: 1,
+      lastid: 2,
+      filter_selector: '<select><option>All courses</option></select>',
+      date: { seconds: 7, timestamp: 1 },
+      defaulteventcontext: 2,
+      isloggedin: true,
+      courseid: 1,
+    };
+    expect(pickEvents(view)).toEqual({ events: [], firstid: 1, lastid: 2 });
+  });
+});
+
 describe('pickEvents', () => {
   const event = {
     id: 9,
@@ -147,7 +163,7 @@ describe('pickEvents', () => {
           description: 'Hand in **by Friday**',
           eventtype: 'due',
           modulename: 'assign',
-          instance: 7,
+          cmid: 7,
           timestart: 100,
           timeduration: 0,
           overdue: false,

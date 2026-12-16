@@ -1,0 +1,19 @@
+{
+  "cm": {
+    "id": 5,
+    "coursemodule": 5,
+    "course": 2,
+    "name": "Problem set 1",
+    "intro": "<p>Solve the five sorting exercises.</p>",
+    "introfiles": [],
+    "section": 3,
+    "groupmode": 0,
+    "groupingid": 0,
+    "module": 1,
+    "modname": "assign",
+    "instance": 1,
+    "sectionnum": 2,
+    "completion": 0,
+    "downloadcontent": 1
+  }
+}

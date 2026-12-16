@@ -1,0 +1,18 @@
+{
+  "total": 1,
+  "courses": [
+    {
+      "id": 2,
+      "fullname": "Algorithms",
+      "shortname": "ALG101",
+      "categoryname": "Category 1",
+      "summary": "Sorting, graphs and complexity.",
+      "contacts": [
+        {
+          "id": 5,
+          "fullname": "Tina Teacher"
+        }
+      ]
+    }
+  ]
+}

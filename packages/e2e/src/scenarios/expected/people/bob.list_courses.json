@@ -1,0 +1,12 @@
+[
+  {
+    "id": 3,
+    "shortname": "DB102",
+    "fullname": "Databases",
+    "visible": 1,
+    "hidden": false,
+    "startdate": "@stamped",
+    "enddate": 0,
+    "summary": "Relational modelling and SQL."
+  }
+]

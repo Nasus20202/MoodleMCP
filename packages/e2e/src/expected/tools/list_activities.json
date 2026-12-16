@@ -1,0 +1,21 @@
+{
+  "resources": [
+    {
+      "id": 20,
+      "coursemodule": 2003,
+      "course": 101,
+      "name": "Lecture notes",
+      "contentfiles": [
+        {
+          "type": "file",
+          "filename": "notes.txt",
+          "filepath": "/",
+          "filesize": 37,
+          "fileurl": "https://moodle.example.edu/2025/webservice/pluginfile.php/301/mod_resource/content/1/notes.txt",
+          "mimetype": "text/plain",
+          "timemodified": 1760000000
+        }
+      ]
+    }
+  ]
+}

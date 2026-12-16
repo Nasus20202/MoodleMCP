@@ -1,0 +1,27 @@
+{
+  "count": 1,
+  "entries": [
+    {
+      "id": 1,
+      "glossaryid": 1,
+      "userid": 2,
+      "userfullname": "Admin User",
+      "concept": "Stable sort",
+      "definition": "A sort that keeps equal elements in their original order.",
+      "definitiontrust": false,
+      "attachment": false,
+      "attachments": [],
+      "timecreated": "@seeded",
+      "timemodified": "@seeded",
+      "teacherentry": true,
+      "tags": []
+    }
+  ],
+  "ratinginfo": {
+    "contextid": 27,
+    "component": "mod_glossary",
+    "ratingarea": "entry",
+    "scales": [],
+    "ratings": []
+  }
+}

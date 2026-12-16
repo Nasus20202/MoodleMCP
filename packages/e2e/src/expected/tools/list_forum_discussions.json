@@ -1,0 +1,12 @@
+{
+  "discussions": [
+    {
+      "id": 1200,
+      "discussion": 12,
+      "name": "Exam date",
+      "userfullname": "Prof. Turing",
+      "created": 1761000000,
+      "message": "The exam is on 20 January."
+    }
+  ]
+}

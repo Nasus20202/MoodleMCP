@@ -1,0 +1,11 @@
+{
+  "count": 1,
+  "entries": [
+    {
+      "id": 1,
+      "glossaryid": 60,
+      "concept": "Big-O",
+      "definition": "<p>Growth rate.</p>"
+    }
+  ]
+}

@@ -54,6 +54,14 @@ describe('get_course_participants', () => {
   });
 });
 
+describe('get_course_participants roles', () => {
+  it('names a built-in role by its shortname, as Moodle sends it with an empty name', async () => {
+    const builtIn = { id: 8, fullname: 'U', roles: [{ shortname: 'student', name: '' }] };
+    const { json } = await run(ToolName.GetCourseParticipants, { course_id: 3 }, [builtIn]);
+    expect(json()).toMatchObject({ participants: [{ id: 8, roles: ['student'] }] });
+  });
+});
+
 describe('get_user_profile', () => {
   it('asks for exactly one user by id, and only passes on contact fields', async () => {
     const full = { id: 5, fullname: 'A', email: 'a@x.test', phone1: '1', lastaccess: 9, preferences: [] };

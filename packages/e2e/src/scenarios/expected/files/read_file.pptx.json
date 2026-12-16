@@ -1,0 +1,13 @@
+{
+  "filename": "lecture-1.pptx",
+  "mime_type": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+  "size_bytes": 1541,
+  "readable": true,
+  "format": "pptx",
+  "mode": "extract",
+  "pages": 1,
+  "total_chars": 58,
+  "offset": 0,
+  "next_offset": null,
+  "text": "--- Slide 1 ---\nSorting algorithms\nQuicksort and mergesort"
+}

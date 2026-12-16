@@ -1,5 +1,6 @@
 import * as z from 'zod/v4';
 
+import { htmlToMarkdown } from '../files/html-markdown.ts';
 import { MoodleFunction } from '../moodle/functions.ts';
 import { defineCustomTool, renderResult } from './define.ts';
 import { ToolName } from './names.ts';
@@ -21,12 +22,18 @@ interface EnrolledUser {
   roles?: Role[];
 }
 
+/** Moodle leaves `name` empty (not null) for its built-in roles, which are then known by `shortname`: "student". */
+function roleLabel(role: Role): string | undefined {
+  if (role.name) return role.name;
+  return role.shortname;
+}
+
 /** What a participant list shows: who they are, how to reach them, and their roles. Nothing else. */
 const participant = (user: EnrolledUser) => ({
   id: user.id,
   fullname: user.fullname,
   email: user.email,
-  roles: (user.roles ?? []).map((role) => role.name ?? role.shortname),
+  roles: (user.roles ?? []).map(roleLabel),
 });
 
 const hasRole = (user: EnrolledUser, shortname: string) =>
@@ -150,7 +157,8 @@ const member = (m: Member) => ({ id: m.id, fullname: m.fullname });
 const message = (m: Message) => ({
   id: m.id,
   useridfrom: m.useridfrom,
-  text: m.text,
+  // Moodle sends the text as HTML (`<p>…</p>`); every other tool gives Markdown.
+  text: typeof m.text === 'string' ? htmlToMarkdown(m.text).trim() : m.text,
   timecreated: m.timecreated,
 });
 

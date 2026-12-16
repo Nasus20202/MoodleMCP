@@ -5,6 +5,11 @@ const NAMED_ENTITIES: Record<string, string> = {
   quot: '"',
   apos: "'",
   nbsp: ' ',
+  ndash: '–',
+  mdash: '—',
+  hellip: '…',
+  minus: '−',
+  times: '×',
 };
 
 export function decodeEntities(text: string): string {

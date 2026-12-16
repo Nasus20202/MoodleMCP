@@ -1,0 +1,18 @@
+{
+  "total": 1,
+  "courses": [
+    {
+      "id": 3,
+      "fullname": "Databases",
+      "shortname": "DB102",
+      "categoryname": "Category 1",
+      "summary": "Relational modelling and SQL.",
+      "contacts": [
+        {
+          "id": 5,
+          "fullname": "Tina Teacher"
+        }
+      ]
+    }
+  ]
+}

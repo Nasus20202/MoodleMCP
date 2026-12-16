@@ -1,0 +1,28 @@
+{
+  "courses": [
+    {
+      "id": 101,
+      "assignments": [
+        {
+          "id": 7,
+          "cmid": 2001,
+          "course": 101,
+          "name": "Homework 1",
+          "duedate": 1762000000,
+          "intro": "Implement quicksort.",
+          "introattachments": [
+            {
+              "type": "file",
+              "filename": "notes.txt",
+              "filepath": "/",
+              "filesize": 37,
+              "fileurl": "https://moodle.example.edu/2025/webservice/pluginfile.php/301/mod_resource/content/1/notes.txt",
+              "mimetype": "text/plain",
+              "timemodified": 1760000000
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
