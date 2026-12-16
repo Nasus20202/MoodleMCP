@@ -1,0 +1,28 @@
+{
+  "events": [
+    {
+      "id": 2,
+      "name": "Problem set 2 is due",
+      "eventtype": "due",
+      "modulename": "assign",
+      "timestart": "@now+1209600",
+      "timeduration": 0,
+      "overdue": false,
+      "viewurl": "https://moodle.example.edu/calendar/view.php?view=day&course=2&time=@now+1209600#event_2",
+      "cmid": 6,
+      "description": "Implement heapsort.",
+      "course": {
+        "id": 2,
+        "fullname": "Algorithms",
+        "shortname": "ALG101"
+      },
+      "action": {
+        "name": "Add submission",
+        "url": "https://moodle.example.edu/mod/assign/view.php?id=6&action=editsubmission",
+        "actionable": true
+      }
+    }
+  ],
+  "firstid": 2,
+  "lastid": 2
+}

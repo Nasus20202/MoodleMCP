@@ -3,3 +3,5 @@ dist
 .wrangler
 pnpm-lock.yaml
 packages/server/worker-configuration.d.ts
+packages/e2e/src/expected
+packages/e2e/src/scenarios/expected

@@ -1,0 +1,21 @@
+{
+  "quizzes": [
+    {
+      "id": 1,
+      "coursemodule": 7,
+      "course": 2,
+      "name": "Sorting quiz",
+      "timeopen": 0,
+      "timeclose": 0,
+      "timelimit": 0,
+      "attempts": 0,
+      "grademethod": 1,
+      "grade": 10,
+      "sumgrades": 1,
+      "hasquestions": 1,
+      "section": 2,
+      "visible": true,
+      "intro": "Test quiz 1"
+    }
+  ]
+}

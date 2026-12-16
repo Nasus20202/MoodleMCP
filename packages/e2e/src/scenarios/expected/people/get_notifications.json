@@ -1,0 +1,55 @@
+{
+  "notifications": [
+    {
+      "id": 5,
+      "useridfrom": 5,
+      "subject": "Tina Teacher has given feedback for assignment Problem set 1",
+      "fullmessage": "ALG101 -> Assignment -> Problem set 1\n---------------------------------------------------------------------\nTina Teacher has posted some feedback on your\nassignment submission for 'Problem set 1'\n\nYou can see it appended to your assignment submission:\n\n    https://moodle.example.edu/mod/assign/view.php?id=5\n\n---------------------------------------------------------------------\n",
+      "contexturl": "https://moodle.example.edu/mod/assign/view.php?id=5",
+      "contexturlname": "Problem set 1",
+      "timecreated": "@seeded",
+      "read": false,
+      "component": "mod_assign",
+      "eventtype": "assign_notification",
+      "customdata": "{\"cmid\":\"5\",\"instance\":\"1\",\"messagetype\":\"feedbackavailable\",\"blindmarking\":false,\"uniqueidforuser\":0,\"notificationiconurl\":\"https:\\/\\/moodle.example.edu\\/theme\\/image.php\\/boost\\/core\\/REV\\/u\\/f1\",\"courseid\":\"2\"}"
+    },
+    {
+      "id": 4,
+      "useridfrom": -10,
+      "subject": "Assignment submission confirmation - Problem set 1",
+      "fullmessage": "ALG101 -> Assignment -> Problem set 1\n---------------------------------------------------------------------\nYou have submitted an assignment submission for 'Problem set 1'.\n\nYou can see the status of your assignment submission:\n\n    https://moodle.example.edu/mod/assign/view.php?id=5\n\nYour submission contains:\n\nOnline text\n(4 words)\n\n---------------------------------------------------------------------\n",
+      "contexturl": "https://moodle.example.edu/mod/assign/view.php?id=5",
+      "contexturlname": "Problem set 1",
+      "timecreated": "@seeded",
+      "read": false,
+      "component": "mod_assign",
+      "eventtype": "assign_notification",
+      "customdata": "{\"cmid\":\"5\",\"instance\":\"1\",\"messagetype\":\"submissionreceipt\",\"blindmarking\":false,\"uniqueidforuser\":\"1\",\"courseid\":\"2\"}"
+    },
+    {
+      "id": 2,
+      "useridfrom": 5,
+      "subject": "Welcome to Databases",
+      "fullmessage": "Hi Alice, you are enrolled in the course Databases.",
+      "contexturl": "https://moodle.example.edu/course/view.php?id=3",
+      "contexturlname": "Databases",
+      "timecreated": "@seeded",
+      "read": false,
+      "component": "moodle",
+      "eventtype": "enrolcoursewelcomemessage"
+    },
+    {
+      "id": 1,
+      "useridfrom": 5,
+      "subject": "Welcome to Algorithms",
+      "fullmessage": "Hi Alice, you are enrolled in the course Algorithms.",
+      "contexturl": "https://moodle.example.edu/course/view.php?id=2",
+      "contexturlname": "Algorithms",
+      "timecreated": "@seeded",
+      "read": false,
+      "component": "moodle",
+      "eventtype": "enrolcoursewelcomemessage"
+    }
+  ],
+  "unreadcount": 4
+}

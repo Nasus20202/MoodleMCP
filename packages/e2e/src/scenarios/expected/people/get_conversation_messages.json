@@ -1,0 +1,35 @@
+{
+  "conversation_id": 4,
+  "members": [
+    {
+      "id": 4,
+      "fullname": "Bob Brown"
+    },
+    {
+      "id": 3,
+      "fullname": "Alice Anderson"
+    }
+  ],
+  "offset": 0,
+  "next_offset": null,
+  "messages": [
+    {
+      "id": 3,
+      "useridfrom": 4,
+      "text": "Same here, see you on Monday.",
+      "timecreated": "@now-480"
+    },
+    {
+      "id": 2,
+      "useridfrom": 3,
+      "text": "Almost, quicksort is left.",
+      "timecreated": "@now-540"
+    },
+    {
+      "id": 1,
+      "useridfrom": 4,
+      "text": "Did you finish problem set 1?",
+      "timecreated": "@now-600"
+    }
+  ]
+}

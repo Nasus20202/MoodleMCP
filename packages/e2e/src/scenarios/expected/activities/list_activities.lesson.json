@@ -1,0 +1,40 @@
+{
+  "lessons": [
+    {
+      "id": 1,
+      "course": 2,
+      "coursemodule": 12,
+      "name": "Recursion lesson",
+      "intro": "Test lesson 1",
+      "practice": false,
+      "modattempts": false,
+      "usepassword": false,
+      "grade": 100,
+      "custom": true,
+      "ongoing": false,
+      "usemaxgrade": 0,
+      "maxanswers": 5,
+      "maxattempts": 1,
+      "review": false,
+      "nextpagedefault": 0,
+      "feedback": false,
+      "minquestions": 0,
+      "maxpages": 1,
+      "timelimit": 0,
+      "retake": false,
+      "mediaheight": 100,
+      "mediawidth": 650,
+      "mediaclose": 0,
+      "slideshow": false,
+      "width": 640,
+      "height": 480,
+      "bgcolor": "#FFFFFF",
+      "displayleft": false,
+      "displayleftif": 0,
+      "progressbar": false,
+      "allowofflineattempts": false,
+      "mediafiles": [],
+      "intro_files": 0
+    }
+  ]
+}

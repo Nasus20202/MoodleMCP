@@ -1,0 +1,17 @@
+{
+  "labels": [
+    {
+      "id": 1,
+      "coursemodule": 3,
+      "course": 2,
+      "name": "Read chapter 1 before Monday.",
+      "intro": "Read chapter 1 before Monday.",
+      "section": 1,
+      "visible": true,
+      "groupmode": 0,
+      "groupingid": 0,
+      "timemodified": "@seeded",
+      "intro_files": 0
+    }
+  ]
+}

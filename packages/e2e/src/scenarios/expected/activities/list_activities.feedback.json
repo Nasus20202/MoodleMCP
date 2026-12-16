@@ -1,0 +1,17 @@
+{
+  "feedbacks": [
+    {
+      "id": 1,
+      "course": 2,
+      "name": "Course feedback",
+      "intro": "Test feedback 1",
+      "anonymous": 1,
+      "multiple_submit": false,
+      "autonumbering": false,
+      "publish_stats": true,
+      "completionsubmit": false,
+      "coursemodule": 13,
+      "intro_files": 0
+    }
+  ]
+}

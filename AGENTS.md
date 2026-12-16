@@ -35,6 +35,10 @@ pnpm workspaces, TypeScript throughout (Node and pnpm versions are pinned in `.n
   generators that need it (questions, quiz responses) are replaced by Moodle's own APIs in the seed.
   Where a sandbox's proxy re-signs TLS, Moodle's start-up `composer install` fails: pass a CA bundle through
   `E2E_MOODLE_COMPOSE_OVERRIDE` (a compose file merged over ours, e.g. a volume and `COMPOSER_CAFILE` for `web`).
+  What a tool answers is kept as files, not in the test: `src/expected/tools/<tool>.json` for the mock suite and
+  `src/scenarios/expected/<area>/<name>.json` (`.md` for text) for the scenarios, where ids are the seed's and times
+  are offsets from its clock (`golden.ts`). After changing a tool or the seed, run with `UPDATE_EXPECTED=1`, then read
+  the diff of those files: it is the change a model will see. Tests beside them check what files cannot (order, paging, who sees what).
 - `wrangler.jsonc`: `/mcp`, `/api/*`, `/oauth/*` and `/.well-known/*` run the Worker first; everything else is an asset.
 
 ## Commands

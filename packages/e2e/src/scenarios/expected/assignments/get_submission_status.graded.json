@@ -1,0 +1,87 @@
+{
+  "lastattempt": {
+    "submission": {
+      "id": 1,
+      "userid": 3,
+      "attemptnumber": 0,
+      "timecreated": "@seeded",
+      "timemodified": "@seeded",
+      "status": "submitted",
+      "groupid": 0,
+      "assignment": 1,
+      "latest": 1,
+      "plugins": [
+        {
+          "type": "onlinetext",
+          "name": "Online text",
+          "fileareas": [
+            {
+              "area": "submissions_onlinetext",
+              "files": []
+            }
+          ],
+          "editorfields": [
+            {
+              "name": "onlinetext",
+              "description": "Online text submissions",
+              "text": "My answers: quicksort, mergesort.",
+              "format": 1
+            }
+          ]
+        },
+        {
+          "type": "comments",
+          "name": "Submission comments"
+        }
+      ]
+    },
+    "submissiongroupmemberswhoneedtosubmit": [],
+    "submissionsenabled": true,
+    "locked": false,
+    "graded": true,
+    "canedit": false,
+    "cansubmit": false,
+    "extensionduedate": 0,
+    "timelimit": 0,
+    "gradingstatus": "graded"
+  },
+  "feedback": {
+    "grade": {
+      "id": 1,
+      "assignment": 1,
+      "userid": 3,
+      "attemptnumber": 0,
+      "timecreated": "@seeded",
+      "timemodified": "@seeded",
+      "grader": 5,
+      "grade": "85.00000"
+    },
+    "gradefordisplay": "85.00 / 100.00",
+    "gradeddate": "@seeded",
+    "plugins": [
+      {
+        "type": "comments",
+        "name": "Feedback comments",
+        "fileareas": [
+          {
+            "area": "feedback",
+            "files": []
+          }
+        ],
+        "editorfields": [
+          {
+            "name": "comments",
+            "description": "Feedback comments",
+            "text": "Good work, Alice.",
+            "format": 1
+          }
+        ]
+      }
+    ]
+  },
+  "assignmentdata": {
+    "attachments": {
+      "intro": []
+    }
+  }
+}

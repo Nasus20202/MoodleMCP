@@ -1,0 +1,21 @@
+{
+  "wikis": [
+    {
+      "id": 1,
+      "coursemodule": 15,
+      "course": 2,
+      "name": "Class notes",
+      "intro": "Test wiki 1",
+      "introfiles": [],
+      "section": 3,
+      "visible": true,
+      "groupmode": 0,
+      "groupingid": 0,
+      "firstpagetitle": "Front page for wiki 1",
+      "wikimode": "collaborative",
+      "editbegin": 0,
+      "editend": 0,
+      "cancreatepages": true
+    }
+  ]
+}

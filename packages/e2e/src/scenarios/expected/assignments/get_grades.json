@@ -1,0 +1,94 @@
+{
+  "usergrades": [
+    {
+      "courseid": 2,
+      "userid": 3,
+      "userfullname": "Alice Anderson",
+      "maxdepth": 2,
+      "gradeitems": [
+        {
+          "id": 2,
+          "itemname": "Problem set 1",
+          "itemtype": "mod",
+          "itemmodule": "assign",
+          "iteminstance": 1,
+          "cmid": 5,
+          "categoryid": 1,
+          "graderaw": 85,
+          "gradeformatted": "85.00",
+          "grademin": 0,
+          "grademax": 100,
+          "percentageformatted": "85.00 %",
+          "rangeformatted": "0–100",
+          "weightformatted": "90.91 %",
+          "gradedategraded": "@seeded",
+          "gradeishidden": false,
+          "feedback": "Good work, Alice."
+        },
+        {
+          "id": 3,
+          "itemname": "Problem set 2",
+          "itemtype": "mod",
+          "itemmodule": "assign",
+          "iteminstance": 2,
+          "cmid": 6,
+          "categoryid": 1,
+          "gradeformatted": "-",
+          "grademin": 0,
+          "grademax": 100,
+          "percentageformatted": "-",
+          "rangeformatted": "0–100",
+          "weightformatted": "0.00 %",
+          "gradeishidden": false
+        },
+        {
+          "id": 4,
+          "itemname": "Sorting quiz",
+          "itemtype": "mod",
+          "itemmodule": "quiz",
+          "iteminstance": 1,
+          "cmid": 7,
+          "categoryid": 1,
+          "graderaw": 10,
+          "gradeformatted": "10.00",
+          "grademin": 0,
+          "grademax": 10,
+          "percentageformatted": "100.00 %",
+          "rangeformatted": "0–10",
+          "weightformatted": "9.09 %",
+          "gradedategraded": "@seeded",
+          "gradeishidden": false
+        },
+        {
+          "id": 5,
+          "itemname": "Recursion lesson",
+          "itemtype": "mod",
+          "itemmodule": "lesson",
+          "iteminstance": 1,
+          "cmid": 12,
+          "categoryid": 1,
+          "gradeformatted": "-",
+          "grademin": 0,
+          "grademax": 100,
+          "percentageformatted": "-",
+          "rangeformatted": "0–100",
+          "weightformatted": "0.00 %",
+          "gradeishidden": false
+        },
+        {
+          "id": 1,
+          "itemtype": "course",
+          "iteminstance": 1,
+          "graderaw": 95,
+          "gradeformatted": "95.00",
+          "grademin": 0,
+          "grademax": 110,
+          "percentageformatted": "86.36 %",
+          "rangeformatted": "0–110",
+          "gradedategraded": "@seeded",
+          "gradeishidden": false
+        }
+      ]
+    }
+  ]
+}

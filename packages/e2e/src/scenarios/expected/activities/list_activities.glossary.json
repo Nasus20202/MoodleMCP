@@ -1,0 +1,41 @@
+{
+  "glossaries": [
+    {
+      "id": 1,
+      "coursemodule": 10,
+      "course": 2,
+      "name": "Terms",
+      "intro": "Test glossary 1",
+      "section": 3,
+      "visible": true,
+      "groupmode": 0,
+      "groupingid": 0,
+      "allowduplicatedentries": 0,
+      "mainglossary": 0,
+      "showspecial": 1,
+      "showalphabet": 1,
+      "showall": 1,
+      "allowcomments": 0,
+      "allowprintview": 1,
+      "usedynalink": 1,
+      "defaultapproval": 1,
+      "globalglossary": 0,
+      "entbypage": 10,
+      "editalways": 0,
+      "rsstype": 0,
+      "rssarticles": 0,
+      "assessed": 0,
+      "assesstimestart": 0,
+      "assesstimefinish": 0,
+      "scale": 0,
+      "timecreated": "@seeded",
+      "timemodified": "@seeded",
+      "completionentries": 0,
+      "browsemodes": [
+        "letter"
+      ],
+      "canaddentry": 1,
+      "intro_files": 0
+    }
+  ]
+}

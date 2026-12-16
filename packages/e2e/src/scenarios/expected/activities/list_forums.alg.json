@@ -1,0 +1,14 @@
+[
+  {
+    "id": 1,
+    "coursemodule": 9,
+    "course": 2,
+    "name": "Announcements",
+    "intro": "Test forum 1",
+    "type": "general",
+    "timemodified": "@seeded",
+    "cmid": 9,
+    "numdiscussions": 1,
+    "showimmediately": false
+  }
+]

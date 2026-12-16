@@ -1,24 +1,13 @@
 import { describe, expect, it } from 'vitest';
 
 import { McpClient, textOf } from '../mcp.ts';
-import { findInOutline, text } from './helpers.ts';
+import { changedTables, findInOutline, tableCounts, text } from './helpers.ts';
 import { useScenario } from './world.ts';
-
-/** Row count of every table, as `name=count` lines. */
-const ROW_COUNTS = `
-  select table_name || '=' || (xpath('/row/c/text()',
-    query_to_xml(format('select count(*) as c from %I', table_name), false, true, '')))[1]::text
-  from information_schema.tables
-  where table_schema = 'public' and table_type = 'BASE TABLE'
-  order by 1`;
 
 describe('every tool leaves Moodle as it found it', () => {
   const s = useScenario();
 
-  const counts = async (): Promise<Map<string, number>> => {
-    const rows = (await s.sql(ROW_COUNTS)).split('\n');
-    return new Map(rows.map((row) => [row.split('=')[0] ?? '', Number(row.split('=')[1])]));
-  };
+  const counts = () => tableCounts((query) => s.sql(query));
 
   /** One call per tool, the ids taken from earlier answers like a model would. */
   async function callEveryTool(alice: McpClient): Promise<string[]> {
@@ -81,7 +70,7 @@ describe('every tool leaves Moodle as it found it', () => {
 
   it('changes no rows, marks nothing read and records no views', async () => {
     const alice = McpClient.bearer(s.worker, await s.tokenFor('alice'));
-    // Signing in and the first calls create what Moodle makes on first use; measure from there.
+    // The first calls create what Moodle makes on first use (assignments.scenario.test.ts looks at that); measure from there.
     await callEveryTool(alice);
     const before = await counts();
     const unread = () => s.sql(`select count(*) from mdl_notifications where timeread is null`);
@@ -91,7 +80,7 @@ describe('every tool leaves Moodle as it found it', () => {
     await callEveryTool(alice);
 
     const after = await counts();
-    const changed = [...after].filter(([table, n]) => before.get(table) !== n).map(([table]) => table);
+    const changed = changedTables(before, after);
     // Moodle logs each web service call. Its own mod_assign_get_submission_status also logs that the
     // student looked at graded feedback; that is a log line, not a change to what the student has read.
     expect(changed).toEqual(['mdl_logstore_standard_log']);

@@ -1,0 +1,51 @@
+{
+  "lastattempt": {
+    "submission": {
+      "id": 2,
+      "userid": 3,
+      "attemptnumber": 0,
+      "timecreated": "@seeded",
+      "timemodified": "@seeded",
+      "status": "new",
+      "groupid": 0,
+      "assignment": 2,
+      "latest": 1,
+      "plugins": [
+        {
+          "type": "onlinetext",
+          "name": "Online text",
+          "fileareas": [
+            {
+              "area": "submissions_onlinetext",
+              "files": []
+            }
+          ],
+          "editorfields": [
+            {
+              "name": "onlinetext",
+              "description": "Online text submissions",
+              "format": 0
+            }
+          ]
+        },
+        {
+          "type": "comments",
+          "name": "Submission comments"
+        }
+      ]
+    },
+    "submissiongroupmemberswhoneedtosubmit": [],
+    "submissionsenabled": true,
+    "locked": false,
+    "graded": false,
+    "canedit": true,
+    "cansubmit": false,
+    "timelimit": 0,
+    "gradingstatus": "notgraded"
+  },
+  "assignmentdata": {
+    "attachments": {
+      "intro": []
+    }
+  }
+}

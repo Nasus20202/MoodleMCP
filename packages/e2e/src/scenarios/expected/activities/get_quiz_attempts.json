@@ -1,0 +1,16 @@
+{
+  "attempts": [
+    {
+      "id": 1,
+      "quiz": 1,
+      "userid": 3,
+      "attempt": 1,
+      "state": "finished",
+      "timestart": "@seeded",
+      "timefinish": "@seeded",
+      "timemodified": "@seeded",
+      "sumgrades": 1,
+      "gradeitemmarks": []
+    }
+  ]
+}

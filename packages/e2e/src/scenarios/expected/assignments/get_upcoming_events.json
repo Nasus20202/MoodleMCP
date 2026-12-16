@@ -1,0 +1,57 @@
+{
+  "events": [
+    {
+      "id": 3,
+      "name": "Algorithms guest lecture",
+      "eventtype": "course",
+      "timestart": "@now+259200",
+      "timeduration": 0,
+      "overdue": false,
+      "viewurl": "https://moodle.example.edu/calendar/view.php?view=day&course=2&time=@now+259200#event_3",
+      "course": {
+        "id": 2,
+        "fullname": "Algorithms",
+        "shortname": "ALG101"
+      }
+    },
+    {
+      "id": 1,
+      "name": "Problem set 1 is due",
+      "eventtype": "due",
+      "modulename": "assign",
+      "timestart": "@now+604800",
+      "timeduration": 0,
+      "overdue": false,
+      "viewurl": "https://moodle.example.edu/calendar/view.php?view=day&course=2&time=@now+604800#event_1",
+      "cmid": 5,
+      "description": "Solve the five sorting exercises.",
+      "course": {
+        "id": 2,
+        "fullname": "Algorithms",
+        "shortname": "ALG101"
+      }
+    },
+    {
+      "id": 2,
+      "name": "Problem set 2 is due",
+      "eventtype": "due",
+      "modulename": "assign",
+      "timestart": "@now+1209600",
+      "timeduration": 0,
+      "overdue": false,
+      "viewurl": "https://moodle.example.edu/calendar/view.php?view=day&course=2&time=@now+1209600#event_2",
+      "cmid": 6,
+      "description": "Implement heapsort.",
+      "course": {
+        "id": 2,
+        "fullname": "Algorithms",
+        "shortname": "ALG101"
+      },
+      "action": {
+        "name": "Add submission",
+        "url": "https://moodle.example.edu/mod/assign/view.php?id=6&action=editsubmission",
+        "actionable": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "discussions": [
+    {
+      "id": 1,
+      "name": "Exam date",
+      "groupid": -1,
+      "timemodified": "@seeded",
+      "usermodified": 3,
+      "timestart": 0,
+      "timeend": 0,
+      "discussion": 1,
+      "userid": 5,
+      "created": "@seeded",
+      "modified": "@seeded",
+      "subject": "Exam date",
+      "message": "The exam is on the **first Friday** of the session.",
+      "attachment": false,
+      "userfullname": "Tina Teacher",
+      "userinitials": "TT",
+      "usermodifiedfullname": "Alice Anderson",
+      "usermodifiedinitials": "AA",
+      "numreplies": 1,
+      "numunread": 0,
+      "pinned": false,
+      "locked": false,
+      "starred": false
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "urls": [
+    {
+      "id": 1,
+      "coursemodule": 4,
+      "course": 2,
+      "name": "Visualgo",
+      "intro": "Test url 1",
+      "section": 1,
+      "visible": true,
+      "groupmode": 0,
+      "groupingid": 0,
+      "externalurl": "https://visualgo.net/en",
+      "display": 0,
+      "parameters": "a:0:{}",
+      "timemodified": "@seeded",
+      "intro_files": 0
+    }
+  ]
+}

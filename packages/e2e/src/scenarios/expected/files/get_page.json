@@ -1,0 +1,22 @@
+[
+  {
+    "page": {
+      "cmid": 1,
+      "id": 1,
+      "name": "Welcome to Algorithms",
+      "timemodified": "@seeded"
+    }
+  },
+  {
+    "filename": "Welcome to Algorithms.html",
+    "mime_type": "text/html",
+    "size_bytes": 170,
+    "readable": true,
+    "format": "html",
+    "mode": "extract",
+    "total_chars": 108,
+    "offset": 0,
+    "next_offset": null,
+    "text": "## Course rules\n\nLectures are on **Monday**. Bring a laptop.\n\n| Week | Topic |\n| --- | --- |\n| 1 | Sorting |"
+  }
+]

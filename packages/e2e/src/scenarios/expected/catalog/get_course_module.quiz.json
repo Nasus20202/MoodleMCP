@@ -1,0 +1,19 @@
+{
+  "cm": {
+    "id": 7,
+    "coursemodule": 7,
+    "course": 2,
+    "name": "Sorting quiz",
+    "intro": "Test quiz 1",
+    "introfiles": [],
+    "section": 3,
+    "groupmode": 0,
+    "groupingid": 0,
+    "module": 17,
+    "modname": "quiz",
+    "instance": 1,
+    "sectionnum": 2,
+    "completion": 0,
+    "downloadcontent": 1
+  }
+}

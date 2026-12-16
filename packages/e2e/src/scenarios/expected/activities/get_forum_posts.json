@@ -1,0 +1,56 @@
+{
+  "posts": [
+    {
+      "id": 1,
+      "subject": "Exam date",
+      "replysubject": "Exam date",
+      "label": "Exam date by Tina Teacher",
+      "message": "<p>The exam is on the <b>first Friday</b> of the session.</p>",
+      "author": {
+        "id": 5,
+        "fullname": "Tina Teacher",
+        "initials": "TT",
+        "isdeleted": false,
+        "groups": []
+      },
+      "discussionid": 1,
+      "timecreated": "@seeded",
+      "timemodified": "@seeded",
+      "isdeleted": false,
+      "attachments": [],
+      "messageinlinefiles": [],
+      "tags": []
+    },
+    {
+      "id": 2,
+      "subject": "Re: Exam date",
+      "replysubject": "Re: Exam date",
+      "label": "Re: Exam date by Alice Anderson",
+      "message": "<p>Will it cover graphs?</p>",
+      "author": {
+        "id": 3,
+        "fullname": "Alice Anderson",
+        "initials": "AA",
+        "isdeleted": false,
+        "groups": []
+      },
+      "discussionid": 1,
+      "parentid": 1,
+      "timecreated": "@seeded",
+      "timemodified": "@seeded",
+      "isdeleted": false,
+      "attachments": [],
+      "messageinlinefiles": [],
+      "tags": []
+    }
+  ],
+  "forumid": 1,
+  "courseid": 2,
+  "ratinginfo": {
+    "contextid": 26,
+    "component": "mod_forum",
+    "ratingarea": "post",
+    "scales": [],
+    "ratings": []
+  }
+}

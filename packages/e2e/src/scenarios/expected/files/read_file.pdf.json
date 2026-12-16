@@ -1,0 +1,16 @@
+{
+  "filename": "exam-schedule.pdf",
+  "mime_type": "application/pdf",
+  "size_bytes": 635,
+  "readable": true,
+  "format": "pdf",
+  "mode": "extract",
+  "pages": 1,
+  "page": 1,
+  "offset": 0,
+  "first_page": 1,
+  "last_page": 1,
+  "next_page": null,
+  "next_offset": null,
+  "text": "--- Page 1 ---\nExam schedule\nAlgorithms: Monday 9:00, room 12"
+}
