@@ -10,7 +10,7 @@ const run = promisify(execFile);
 /** The address Moodle believes it has. The Worker is configured with it; the forwarder maps it to the container. */
 export const SCENARIO_SITE = 'https://moodle.example.edu';
 
-const COMPOSE_FILE = fileURLToPath(new URL('./compose.yaml', import.meta.url));
+const COMPOSE_FILE = fileURLToPath(new URL('./docker-compose.yaml', import.meta.url));
 const SEED_SCRIPT = fileURLToPath(new URL('./seed.php', import.meta.url));
 const LABEL = 'moodle-mcp-e2e';
 
@@ -38,7 +38,7 @@ async function compose(project: string, ...args: string[]): Promise<string> {
 }
 
 /**
- * Starts PostgreSQL and Moodle with `compose.yaml`, waits until Moodle has installed itself, and fills it with the
+ * Starts PostgreSQL and Moodle with `docker-compose.yaml`, waits until Moodle has installed itself, and fills it with the
  * scenario data (`seed.php`). Takes a minute or two.
  *
  * Set `E2E_MOODLE_COMPOSE_OVERRIDE` to a compose file for machines that need more, such as a CA bundle or a proxy

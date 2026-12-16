@@ -24,7 +24,7 @@ pnpm workspaces, TypeScript throughout (Node and pnpm versions are pinned in `.n
   Rows are `drivers.ts` entries; they are skipped when the CLI is not installed unless `E2E_REQUIRE_CLIENTS` is set.
   A new tool needs no change there; add a `CASES` row only to cover a new kind of result.
   Scenario tests (`src/scenarios/*.scenario.test.ts`, `pnpm test:scenarios`, needs Docker) run the same Worker against a
-  real Moodle: PostgreSQL and `erseco/alpine-moodle` containers (`src/moodle/compose.yaml`, started by `docker.ts` as a fresh compose project), filled by `src/moodle/seed.php`
+  real Moodle: PostgreSQL and `erseco/alpine-moodle` containers (`src/moodle/docker-compose.yaml`, started by `docker.ts` as a fresh compose project), filled by `src/moodle/seed.php`
   through Moodle's own data generators. The Worker still sees `https://moodle.example.edu`; `ContainerNetwork` forwards
   that host to the container's loopback port (with `node:http`: `fetch` cannot set `Host`, and Moodle redirects any other
   one). Use them for what the mock cannot know: real field shapes, error codes, permissions and what Moodle stores
