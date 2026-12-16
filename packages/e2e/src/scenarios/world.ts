@@ -18,12 +18,12 @@ export interface Scenario {
 
 /** Starts the real Worker in front of the shared Moodle container for the enclosing `describe`. */
 export function useScenario(env: Record<string, string> = {}): Scenario {
-  const { port, database, seed } = inject('moodle');
+  const { port, project, seed } = inject('moodle');
   const network = new ContainerNetwork(SCENARIO_SITE, port);
   const scenario = {
     network,
     seed,
-    sql: (query) => queryDatabase(database, query),
+    sql: (query) => queryDatabase(project, query),
     async tokenFor(username) {
       const res = await sendToContainer(port, new URL(SCENARIO_SITE).host, '/login/token.php', {
         method: 'POST',

@@ -1,0 +1,50 @@
+# The real Moodle the scenario tests run against: PostgreSQL and the Moodle image. docker.ts starts it as a
+# fresh compose project per run, publishes Moodle on a random loopback port and fills it with seed.php.
+services:
+  db:
+    image: postgres:18.7-alpine
+    labels:
+      moodle-mcp-e2e: '1'
+    environment:
+      POSTGRES_USER: moodle
+      POSTGRES_PASSWORD: moodle
+      POSTGRES_DB: moodle
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U moodle -d moodle']
+      interval: 2s
+      retries: 30
+
+  web:
+    image: erseco/alpine-moodle:v5.3.2
+    labels:
+      moodle-mcp-e2e: '1'
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - '127.0.0.1::8080'
+    environment:
+      DB_TYPE: pgsql
+      DB_HOST: db
+      DB_NAME: moodle
+      DB_USER: moodle
+      DB_PASS: moodle
+      # The site's public address is https; the container only speaks http, behind the test's forwarder.
+      SITE_URL: ${SCENARIO_SITE:?}
+      SSLPROXY: 'true'
+      MOODLE_USERNAME: admin
+      MOODLE_PASSWORD: Admin-pass-1!
+      # No background cron: it would write settings and queue jobs while the read-only scenario counts rows.
+      # docker.ts runs the work a fresh site needs once, after the seed.
+      RUN_CRON_TASKS: 'false'
+    healthcheck:
+      # Moodle installs itself on first start and answers the login page when done. It redirects any Host other
+      # than the site's own, hence the header.
+      test:
+        - CMD-SHELL
+        - 'wget -q -O /dev/null --header "Host: $${SITE_URL#https://}" http://127.0.0.1:8080/login/index.php'
+      # Probe quickly while Moodle installs, then hardly at all: each request to the login page can create a session
+      # row, which the read-only scenario would count.
+      start_period: 8m
+      start_interval: 3s
+      interval: 1h
