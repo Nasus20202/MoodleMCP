@@ -10,7 +10,7 @@
   },
   "dependencies": {
     "@moodle-mcp/shared": "workspace:*",
-    "svelte": "5.61.0",
+    "svelte": "5.61.1",
     "zxing-wasm": "3.1.9"
   },
   "devDependencies": {
