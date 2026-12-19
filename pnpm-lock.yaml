@@ -250,8 +250,8 @@ importers:
         specifier: 0.8.4
         version: 0.8.4
       miniflare:
-        specifier: 5.20261210.0
-        version: 5.20261210.0(@types/node@26.6.12)
+        specifier: 5.20261210.1
+        version: 5.20261210.1(@types/node@26.6.12)
       qrcode:
         specifier: 1.5.4
         version: 1.5.4
@@ -1841,6 +1841,15 @@ packages:
 
   miniflare@5.20261210.0:
     resolution: {integrity: sha512-qATBxbLkP/KME6jti28OziYu9PAIbVhbFVmrY4SAbWfl1dkgWC2xKlekh5LzflY5QxROwqq/rsf6FMbrEtyB+w==}
+    engines: {node: '>=22.19.0'}
+    peerDependencies:
+      kerberos: ^2.0.0
+    peerDependenciesMeta:
+      kerberos:
+        optional: true
+
+  miniflare@5.20261210.1:
+    resolution: {integrity: sha512-99I5jhJJ+bUEbyVu/oZDpn3nPygYVetOg7HzWEqIKDQn2lC5wvJ7oAxSMl0IoZ1Yk4ELrCa2PXDtsAm/GGR8NQ==}
     engines: {node: '>=22.19.0'}
     peerDependencies:
       kerberos: ^2.0.0
@@ -3660,6 +3669,22 @@ snapshots:
       mime-db: 1.52.0
 
   miniflare@5.20261210.0(@types/node@26.6.12):
+    dependencies:
+      '@cloudflare/workers-types': 5.20261210.1
+      '@cspotcode/source-map-support': 0.8.1
+      '@types/ws': 8.5.10
+      sharp: 0.35.5(@types/node@26.6.12)
+      undici: 8.13.1
+      workerd: 1.20261210.1
+      ws: 8.23.1
+      youch: 4.1.0-beta.10
+      zod: 4.6.6
+    transitivePeerDependencies:
+      - '@types/node'
+      - bufferutil
+      - utf-8-validate
+
+  miniflare@5.20261210.1(@types/node@26.6.12):
     dependencies:
       '@cloudflare/workers-types': 5.20261210.1
       '@cspotcode/source-map-support': 0.8.1
