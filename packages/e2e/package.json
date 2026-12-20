@@ -15,7 +15,7 @@
     "@types/node": "26.6.12",
     "@types/qrcode": "1.5.6",
     "fflate": "0.8.4",
-    "miniflare": "5.20261210.1",
+    "miniflare": "5.20261216.0",
     "qrcode": "1.5.4"
   },
   "dependencies": {
