@@ -105,7 +105,7 @@ jobs:
       # renovate: datasource=npm depName=@anthropic-ai/claude-code
       CLAUDE_CODE_VERSION: 2.1.352
       # renovate: datasource=npm depName=@openai/codex
-      CODEX_VERSION: 0.178.0
+      CODEX_VERSION: 0.179.0
       # renovate: datasource=npm depName=@opencode/cli
       OPENCODE_VERSION: 2.6.3
     steps:
