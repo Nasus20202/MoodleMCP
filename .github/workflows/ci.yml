@@ -36,8 +36,11 @@ jobs:
       - name: Check generated Worker types are up to date
         run: pnpm exec wrangler types --env-interface Env packages/server/worker-configuration.d.ts --check
 
-      - name: Test
-        run: pnpm test
+      - name: Unit tests, with coverage thresholds enforced
+        run: pnpm test:coverage
+
+      - name: End-to-end tests (the bundled Worker in workerd, against a mock Moodle)
+        run: pnpm --filter @moodle-mcp/e2e test
 
       - name: Build and bundle (no upload)
         run: pnpm exec wrangler deploy --dry-run

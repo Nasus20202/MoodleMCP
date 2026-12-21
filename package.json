@@ -18,16 +18,18 @@
     "types": "wrangler types --env-interface Env packages/server/worker-configuration.d.ts",
     "typecheck": "pnpm --recursive --if-present typecheck",
     "test": "vitest run",
+    "test:coverage": "vitest run --project server --project shared --project web --coverage",
     "test:browser": "pnpm --filter @moodle-mcp/e2e test:browser",
     "test:clients": "pnpm --filter @moodle-mcp/e2e test:clients",
     "test:scenarios": "pnpm --filter @moodle-mcp/e2e test:scenarios",
     "lint": "eslint . && prettier --check .",
     "format": "eslint --fix . && prettier --write .",
-    "check": "pnpm lint && pnpm typecheck && pnpm test"
+    "check": "pnpm lint && pnpm typecheck && pnpm test:coverage && pnpm --filter @moodle-mcp/e2e test"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
     "@typescript/native": "npm:typescript@7.1.2",
+    "@vitest/coverage-v8": "5.1.2",
     "eslint": "10.17.0",
     "eslint-config-prettier": "10.2.0",
     "eslint-plugin-simple-import-sort": "14.0.0",
