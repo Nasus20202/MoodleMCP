@@ -70,6 +70,7 @@ export const getCourseParticipantsTool = defineCustomTool({
     });
     return renderResult(client, {
       total: wanted.length,
+      count: wanted.slice(offset, offset + limit).length,
       offset,
       next_offset: offset + limit < wanted.length ? offset + limit : null,
       participants: wanted.slice(offset, offset + limit).map(participant),
@@ -192,7 +193,12 @@ export const listConversationsTool = defineCustomTool({
       limitfrom: offset,
       limitnum: limit,
     });
-    return renderResult(client, { conversations: (result.conversations ?? []).map(conversationInfo) });
+    const conversations = (result.conversations ?? []).map(conversationInfo);
+    return renderResult(client, {
+      total: conversations.length,
+      count: conversations.length,
+      conversations,
+    });
   },
 });
 
@@ -223,12 +229,15 @@ export const getConversationMessagesTool = defineCustomTool({
         newest: 1,
       },
     );
+    const messages = (result.messages ?? []).map(message);
     return renderResult(client, {
       conversation_id: result.id ?? conversation_id,
       members: (result.members ?? []).map(member),
+      total: messages.length,
+      count: messages.length,
       offset,
-      next_offset: (result.messages ?? []).length === limit ? offset + limit : null,
-      messages: (result.messages ?? []).map(message),
+      next_offset: messages.length === limit ? offset + limit : null,
+      messages,
     });
   },
 });

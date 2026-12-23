@@ -1,3 +1,5 @@
+import { listResult } from '@mcp-commons/worker';
+
 import { htmlToMarkdown } from '../files/html-markdown.ts';
 import { stripHtmlBloat } from './tidy.ts';
 
@@ -19,6 +21,11 @@ const pick = (item: unknown, fields: readonly string[]): Fields =>
 function mapList(result: unknown, key: string, fn: (item: unknown) => unknown): unknown {
   if (!isFields(result) || !Array.isArray(result[key])) return result;
   return { ...result, [key]: result[key].map(fn) };
+}
+
+/** {@link mapList}, then the shared `total`/`count` envelope on the top-level list. */
+function mapListResult(result: unknown, key: string, fn: (item: unknown) => unknown): unknown {
+  return envelope(mapList(result, key, fn), key);
 }
 
 /**
@@ -109,7 +116,7 @@ export function pickCourses(result: unknown): unknown {
       : {}),
   }));
   const shown = courses.filter((course) => course.hidden !== true);
-  return [...shown, ...courses.filter((course) => course.hidden === true)];
+  return listResult('courses', [...shown, ...courses.filter((course) => course.hidden === true)]);
 }
 
 /** The same item without the listed fields. */
@@ -144,7 +151,7 @@ const ASSIGNMENT_NOISE = new Set([
 
 /** An assignment with its intro as Markdown and without its settings. */
 export function pickAssignments(result: unknown): unknown {
-  return mapList(result, 'courses', (course) =>
+  return mapListResult(result, 'courses', (course) =>
     mapList(course, 'assignments', (assignment) => withBriefIntro(omit(assignment, ASSIGNMENT_NOISE), 2000)),
   );
 }
@@ -178,7 +185,12 @@ const FORUM_NOISE = new Set([
 ]);
 
 export const pickForums = (result: unknown): unknown =>
-  Array.isArray(result) ? result.map((forum) => withBriefIntro(omit(forum, FORUM_NOISE), 500)) : result;
+  Array.isArray(result)
+    ? listResult(
+        'forums',
+        result.map((forum) => withBriefIntro(omit(forum, FORUM_NOISE), 500)),
+      )
+    : result;
 
 /**
  * Of a notification: the message once (`fullmessage` is the text of `fullmessagehtml`, `text` and `smallmessage`
@@ -196,9 +208,18 @@ const NOTIFICATION_NOISE = new Set([
 ]);
 
 export const pickNotifications = (result: unknown): unknown =>
-  mapList(result, 'notifications', (notification) => omit(notification, NOTIFICATION_NOISE));
+  mapListResult(result, 'notifications', (notification) => omit(notification, NOTIFICATION_NOISE));
 
 /** The same value without the listed keys at any depth, for results whose useful fields are the many. */
+/**
+ * Adds the shared `total`/`count` envelope to the list under `key` of an already-shaped result, keeping its
+ * other fields. A result of another shape (or one whose list is missing) is returned as it is.
+ */
+function envelope(result: unknown, key: string): unknown {
+  if (!isFields(result) || !Array.isArray(result[key])) return result;
+  return { ...result, total: result[key].length, count: result[key].length };
+}
+
 function omitDeep(value: unknown, fields: ReadonlySet<string>): unknown {
   if (Array.isArray(value)) return value.map((item) => omitDeep(item, fields));
   if (!isFields(value)) return value;
@@ -225,7 +246,7 @@ const SEARCH_COURSE_NOISE = noise(
 
 /** Found courses: names, ids, teachers and a short summary, without pictures and display settings. */
 export function pickSearchedCourses(result: unknown): unknown {
-  return mapList(result, 'courses', (course) => {
+  return mapListResult(result, 'courses', (course) => {
     const kept = omit(course, SEARCH_COURSE_NOISE);
     return isFields(kept) && typeof kept.summary === 'string'
       ? { ...kept, summary: shortMarkdown(kept.summary, 300) }
@@ -245,7 +266,7 @@ const POST_NOISE = noise(
 );
 
 /** Forum posts without the permission flags, rendered fragments and action links Moodle attaches to each. */
-export const pickForumPosts = (result: unknown): unknown => omitDeep(result, POST_NOISE);
+export const pickForumPosts = (result: unknown): unknown => envelope(omitDeep(result, POST_NOISE), 'posts');
 
 const DISCUSSION_NOISE = noise(
   'parent',
@@ -260,7 +281,7 @@ const DISCUSSION_NOISE = noise(
 
 /** A topic list shows a preview of each message; get_forum_posts has the whole text. */
 export function pickForumDiscussions(result: unknown): unknown {
-  return mapList(result, 'discussions', (discussion) => {
+  return mapListResult(result, 'discussions', (discussion) => {
     const kept = omit(discussion, DISCUSSION_NOISE);
     return isFields(kept) && 'message' in kept ? { ...kept, message: briefHtml(kept.message, 600) } : kept;
   });
@@ -275,11 +296,13 @@ const GLOSSARY_NOISE = noise(
   'sourceglossaryid',
 );
 
-export const pickGlossaryEntries = (result: unknown): unknown => omitDeep(result, GLOSSARY_NOISE);
+export const pickGlossaryEntries = (result: unknown): unknown =>
+  envelope(omitDeep(result, GLOSSARY_NOISE), 'entries');
 
 const LESSON_NOISE = noise('filescount', 'filessizetotal', 'answerids', 'qoption', 'layout', 'display');
 
-export const pickLessonPages = (result: unknown): unknown => omitDeep(result, LESSON_NOISE);
+export const pickLessonPages = (result: unknown): unknown =>
+  envelope(omitDeep(result, LESSON_NOISE), 'pages');
 
 const SUBMISSION_NOISE = noise('usergroups', 'caneditowner', 'blindmarking');
 
@@ -295,7 +318,8 @@ const ATTEMPT_NOISE = noise(
   'gradednotificationsenttime',
 );
 
-export const pickQuizAttempts = (result: unknown): unknown => omitDeep(result, ATTEMPT_NOISE);
+export const pickQuizAttempts = (result: unknown): unknown =>
+  envelope(omitDeep(result, ATTEMPT_NOISE), 'attempts');
 
 const REVIEW_NOISE = noise(
   ...ATTEMPT_NOISE,
@@ -305,7 +329,8 @@ const REVIEW_NOISE = noise(
   'settings',
 );
 
-export const pickQuizReview = (result: unknown): unknown => omitDeep(result, REVIEW_NOISE);
+export const pickQuizReview = (result: unknown): unknown =>
+  envelope(omitDeep(result, REVIEW_NOISE), 'questions');
 
 const QUIZ_FIELDS = [
   'id',
@@ -326,7 +351,7 @@ const QUIZ_FIELDS = [
 
 /** A quiz as a student asks about it: when, how long, how many tries, how graded. The rest are 40 or so settings. */
 export function pickQuizzes(result: unknown): unknown {
-  return mapList(result, 'quizzes', (quiz) => ({
+  return mapListResult(result, 'quizzes', (quiz) => ({
     ...pick(quiz, QUIZ_FIELDS),
     ...(isFields(quiz) && 'intro' in quiz ? { intro: briefHtml(quiz.intro) } : {}),
   }));
@@ -360,9 +385,9 @@ function pickEvent(event: unknown): unknown {
 
 /** The `events` of a calendar result (`get_course_events`, `get_upcoming_events`), each as {@link pickEvent}. */
 export function pickEvents(result: unknown): unknown {
-  const mapped = mapList(result, 'events', pickEvent);
+  const mapped = mapListResult(result, 'events', pickEvent);
   // The upcoming view also sends the page's course dropdown as HTML, today's date and its own settings.
-  return isFields(mapped) ? pick(mapped, ['events', 'firstid', 'lastid']) : mapped;
+  return isFields(mapped) ? pick(mapped, ['events', 'total', 'count', 'firstid', 'lastid']) : mapped;
 }
 
 const GRADE_FIELDS = [
@@ -397,7 +422,7 @@ function pickGradeItem(item: unknown): unknown {
 
 /** The grade items inside each user's grades of `gradereport_user_get_grade_items`. */
 export const pickGrades = (result: unknown): unknown =>
-  mapList(result, 'usergrades', (grades) =>
+  mapListResult(result, 'usergrades', (grades) =>
     isFields(grades) ? mapList(grades, 'gradeitems', pickGradeItem) : grades,
   );
 
@@ -423,4 +448,4 @@ function pickStatus(status: unknown): unknown {
 }
 
 /** The `statuses` of `core_completion_get_activities_completion_status`. */
-export const pickCompletion = (result: unknown): unknown => mapList(result, 'statuses', pickStatus);
+export const pickCompletion = (result: unknown): unknown => mapListResult(result, 'statuses', pickStatus);

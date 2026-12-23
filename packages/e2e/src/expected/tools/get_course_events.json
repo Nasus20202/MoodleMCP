@@ -4,7 +4,7 @@
       "id": 900,
       "name": "Homework 1 is due",
       "modulename": "assign",
-      "timestart": 1762000000,
+      "timestart": "2025-11-01T12:26:40+00:00",
       "cmid": 2001,
       "description": "Hand in **by Friday**.",
       "course": {
@@ -19,6 +19,8 @@
       }
     }
   ],
+  "total": 1,
+  "count": 1,
   "firstid": 900,
   "lastid": 900
 }

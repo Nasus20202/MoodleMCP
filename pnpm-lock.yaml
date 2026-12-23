@@ -261,6 +261,9 @@ importers:
 
   packages/server:
     dependencies:
+      '@mcp-commons/worker':
+        specifier: github:Nasus20202/MCPCommons#semver:^1.4.0&path:/packages/worker
+        version: https://codeload.github.com/Nasus20202/MCPCommons/tar.gz/62ba5bf05166aeb749a01a245fba16262d159fc5#path:/packages/worker(@modelcontextprotocol/server@2.6.0)(hono@5.0.3)(zod@4.6.7)
       '@modelcontextprotocol/server':
         specifier: 2.6.0
         version: 2.6.0
@@ -811,6 +814,14 @@ packages:
 
   '@keyv/serialize@1.1.1':
     resolution: {integrity: sha512-dXn3FZhPv0US+7dtJsIi2R+c7qWYiReoEh5zUntWCf4oSpMNib8FDhSoed6m3QyZdx5hK7iLFkYk3rNxwt8vTA==}
+
+  '@mcp-commons/worker@https://codeload.github.com/Nasus20202/MCPCommons/tar.gz/62ba5bf05166aeb749a01a245fba16262d159fc5#path:/packages/worker':
+    resolution: {gitHosted: true, integrity: sha512-mc5TezqG+cDaH0QsbZO4g8FgkQ6aJVaRk+bFZOUCwfIK7zdTzxHGbFXYMdGk4MqMnJh8sPmjb6Rz5dxtytENkQ==, path: /packages/worker, tarball: https://codeload.github.com/Nasus20202/MCPCommons/tar.gz/62ba5bf05166aeb749a01a245fba16262d159fc5}
+    version: 0.1.0
+    peerDependencies:
+      '@modelcontextprotocol/server': 2.6.0
+      hono: 5.0.3
+      zod: 4.6.7
 
   '@modelcontextprotocol/core@2.6.0':
     resolution: {integrity: sha512-FQ6rdYfD52Nn+wQCUYi+QpHNvFfiBobEcWyUYsWCo4gbmwHoaDwaTTjRQccRW7d4MtfQgdG1JlNlkGh5OzR5bA==}
@@ -2812,6 +2823,12 @@ snapshots:
       keyv: 5.6.0
 
   '@keyv/serialize@1.1.1': {}
+
+  '@mcp-commons/worker@https://codeload.github.com/Nasus20202/MCPCommons/tar.gz/62ba5bf05166aeb749a01a245fba16262d159fc5#path:/packages/worker(@modelcontextprotocol/server@2.6.0)(hono@5.0.3)(zod@4.6.7)':
+    dependencies:
+      '@modelcontextprotocol/server': 2.6.0
+      hono: 5.0.3
+      zod: 4.6.7
 
   '@modelcontextprotocol/core@2.6.0':
     dependencies:

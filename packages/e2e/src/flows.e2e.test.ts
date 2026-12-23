@@ -16,7 +16,7 @@ describe('a model using the tools', () => {
   describe('a model working through a course', () => {
     it('follows ids from one tool to the next, down to the text of a file', async () => {
       const client = alice();
-      const courses = await client.json<typeof COURSES>('list_courses');
+      const { courses } = await client.json<{ courses: typeof COURSES }>('list_courses');
       const course = courses.find((c) => c.shortname === 'ALG');
       expect(course).toBeDefined();
 
@@ -49,7 +49,7 @@ describe('a model using the tools', () => {
 
     it('lets a model reach discussions through the forum list', async () => {
       const client = alice();
-      const forums = await client.json<{ id: number; type: string }[]>('list_forums', {
+      const { forums } = await client.json<{ forums: { id: number; type: string }[] }>('list_forums', {
         course_id: COURSE_ALG,
       });
       const news = forums.find((f) => f.type === 'news');
@@ -66,11 +66,11 @@ describe('a model using the tools', () => {
   describe('data of different users', () => {
     it('shows each user only their own courses', async () => {
       const [a, b] = await Promise.all([
-        alice().json<{ id: number }[]>('list_courses'),
-        bob().json<{ id: number }[]>('list_courses'),
+        alice().json<{ courses: { id: number }[] }>('list_courses'),
+        bob().json<{ courses: { id: number }[] }>('list_courses'),
       ]);
-      expect(a.map((c) => c.id)).toEqual([COURSE_ALG, COURSE_DB]);
-      expect(b.map((c) => c.id)).toEqual([COURSE_DB]);
+      expect(a.courses.map((c) => c.id)).toEqual([COURSE_ALG, COURSE_DB]);
+      expect(b.courses.map((c) => c.id)).toEqual([COURSE_DB]);
     });
 
     it('uses the right token for each of many concurrent requests', async () => {

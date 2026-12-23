@@ -32,6 +32,11 @@ function normalise(value: unknown, now: number, key = ''): unknown {
   if (typeof value === 'number' && value > 1_000_000_000 && value < 4_000_000_000) {
     return STAMPED.has(key) ? '@stamped' : relative(value, now);
   }
+  // An instant the server rendered as ISO 8601: normalise it by the same rule as a raw Unix time.
+  if (typeof value === 'string' && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}[+-]\d{2}:\d{2}$/.test(value)) {
+    const seconds = Math.floor(Date.parse(value) / 1000);
+    return STAMPED.has(key) ? '@stamped' : relative(seconds, now);
+  }
   return typeof value === 'string' ? normaliseText(value, now) : value;
 }
 

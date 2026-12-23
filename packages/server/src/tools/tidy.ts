@@ -1,3 +1,5 @@
+import { isoAt } from '@mcp-commons/worker';
+
 import { decodeEntities } from '../files/text.ts';
 
 /**
@@ -104,6 +106,18 @@ const plainText = (value: unknown): unknown =>
   typeof value === 'string' ? decodeEntities(value) : slimMoodle(value);
 
 /**
+ * Fields Moodle sends as Unix seconds. They are absolute instants, so they become ISO 8601 in UTC with an
+ * explicit offset, the same form every other MCP server uses. Durations (`timelimit`, `timeduration`) are not
+ * instants and stay numbers.
+ */
+const INSTANT_KEY =
+  /^(time|date|created|modified|startdate|enddate|duedate|lastaccess|timestart|timefinish|timeopen|timeclose|timecreated|timemodified|timecompleted|timestamp)$/;
+
+/** A Unix-seconds instant as ISO 8601, or the value unchanged when it is not a plausible instant. */
+const instant = (key: string, value: unknown): unknown =>
+  INSTANT_KEY.test(key) && typeof value === 'number' && value > 1_000_000_000 ? isoAt(value, 'UTC') : value;
+
+/**
  * Drops from a Moodle result what says nothing: fields that are null, an empty string, an empty object or
  * empty `warnings` (`lang: null`, `warnings: []`), and the {@link NOISE_KEY} fields. Other empty lists, a zero and a
  * false stay, because `quizzes: []`, `visible: 0` and a grade of 0 are facts. Items of a list are kept as they are,
@@ -115,7 +129,10 @@ export function slimMoodle(value: unknown): unknown {
   return Object.fromEntries(
     Object.entries(value)
       .filter(([key]) => !NOISE_KEY.test(key))
-      .map(([key, item]) => [key, FORMATTED_KEY.test(key) ? plainText(item) : slimMoodle(item)] as const)
+      .map(
+        ([key, item]) =>
+          [key, FORMATTED_KEY.test(key) ? plainText(item) : instant(key, slimMoodle(item))] as const,
+      )
       .filter(([key, item]) => !saysNothing(key, item)),
   );
 }

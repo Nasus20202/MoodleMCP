@@ -3,9 +3,11 @@
     {
       "id": 5000,
       "subject": "Your grade for Homework 1 is available",
-      "timecreated": 1761600000,
+      "timecreated": "2025-10-27T21:20:00+00:00",
       "read": false
     }
   ],
-  "unreadcount": 1
+  "unreadcount": 1,
+  "total": 1,
+  "count": 1
 }

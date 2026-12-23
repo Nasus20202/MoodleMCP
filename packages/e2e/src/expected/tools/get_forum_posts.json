@@ -16,7 +16,7 @@
           "filesize": 37,
           "fileurl": "https://moodle.example.edu/2025/webservice/pluginfile.php/301/mod_resource/content/1/notes.txt",
           "mimetype": "text/plain",
-          "timemodified": 1760000000
+          "timemodified": "2025-10-09T08:53:20+00:00"
         }
       ]
     },
@@ -32,5 +32,7 @@
     }
   ],
   "forumid": 3,
-  "courseid": 101
+  "courseid": 101,
+  "total": 2,
+  "count": 2
 }

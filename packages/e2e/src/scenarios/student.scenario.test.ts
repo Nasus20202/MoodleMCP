@@ -14,7 +14,9 @@ describe('a student catches up on the week', () => {
 
   beforeAll(async () => {
     alice = McpClient.bearer(s.worker, await s.tokenFor('alice'));
-    const courses = JSON.parse(await text(alice, 'list_courses')) as { id: number; shortname: string }[];
+    const { courses } = JSON.parse(await text(alice, 'list_courses')) as {
+      courses: { id: number; shortname: string }[];
+    };
     algId = courses.find((c) => c.shortname === 'ALG101')?.id ?? 0;
     outline = await text(alice, 'get_course_contents', { course_id: algId });
   });
@@ -27,7 +29,9 @@ describe('a student catches up on the week', () => {
       userid: s.seed.users.alice.id,
     });
 
-    const courses = JSON.parse(await text(alice, 'list_courses')) as { shortname: string }[];
+    const { courses } = JSON.parse(await text(alice, 'list_courses')) as {
+      courses: { shortname: string }[];
+    };
     expect(courses.map((c) => c.shortname).sort()).toEqual(['ALG101', 'DB102']);
     // The course she was not enrolled in does not exist for her.
     expect(courses.map((c) => c.shortname)).not.toContain('STAFF');
@@ -60,11 +64,11 @@ describe('a student catches up on the week', () => {
   it('works out what is due and how it went', async () => {
     const assign = findInOutline(outline, 'assign', 'Problem set 1');
     const { courses } = JSON.parse(await text(alice, 'list_assignments', { course_id: algId })) as {
-      courses: { assignments: { id: number; name: string; cmid: number; duedate: number }[] }[];
+      courses: { assignments: { id: number; name: string; cmid: number; duedate: string }[] }[];
     };
     const problemSet = courses[0]?.assignments.find((a) => a.cmid === assign.cmid);
     expect(problemSet).toMatchObject({ name: 'Problem set 1', id: assign.instance });
-    expect(problemSet?.duedate).toBeGreaterThan(Date.now() / 1000);
+    expect(Date.parse(problemSet?.duedate ?? '')).toBeGreaterThan(Date.now());
 
     const status = JSON.parse(await text(alice, 'get_submission_status', { assign_id: assign.instance })) as {
       lastattempt: { submission: { status: string; plugins: { editorfields?: { text: string }[] }[] } };
@@ -117,10 +121,9 @@ describe('a student catches up on the week', () => {
   });
 
   it('follows a forum thread to the reply she wrote', async () => {
-    const forums = JSON.parse(await text(alice, 'list_forums', { course_id: algId })) as {
-      id: number;
-      name: string;
-    }[];
+    const { forums } = JSON.parse(await text(alice, 'list_forums', { course_id: algId })) as {
+      forums: { id: number; name: string }[];
+    };
     const announcements = forums.find((f) => f.name === 'Announcements');
     const { discussions } = JSON.parse(
       await text(alice, 'list_forum_discussions', { forum_id: announcements?.id }),

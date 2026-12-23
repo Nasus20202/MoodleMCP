@@ -5,12 +5,14 @@
       "coursemodule": 2010,
       "course": 101,
       "name": "Sorting quiz",
-      "timeopen": 1761000000,
-      "timeclose": 1762500000,
+      "timeopen": "2025-10-20T22:40:00+00:00",
+      "timeclose": "2025-11-07T07:20:00+00:00",
       "timelimit": 1800,
       "attempts": 2,
       "grade": 10,
       "intro": "Be **quick**."
     }
-  ]
+  ],
+  "total": 1,
+  "count": 1
 }

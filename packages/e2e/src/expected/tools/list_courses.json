@@ -1,18 +1,22 @@
-[
-  {
-    "id": 101,
-    "shortname": "ALG",
-    "fullname": "Algorithms",
-    "visible": 1,
-    "startdate": 1759000000,
-    "enddate": 1780000000
-  },
-  {
-    "id": 102,
-    "shortname": "DB",
-    "fullname": "Databases",
-    "visible": 1,
-    "startdate": 1759000000,
-    "enddate": 1780000000
-  }
-]
+{
+  "total": 2,
+  "count": 2,
+  "courses": [
+    {
+      "id": 101,
+      "shortname": "ALG",
+      "fullname": "Algorithms",
+      "visible": 1,
+      "startdate": "2025-09-27T19:06:40+00:00",
+      "enddate": "2026-05-28T20:26:40+00:00"
+    },
+    {
+      "id": 102,
+      "shortname": "DB",
+      "fullname": "Databases",
+      "visible": 1,
+      "startdate": "2025-09-27T19:06:40+00:00",
+      "enddate": "2026-05-28T20:26:40+00:00"
+    }
+  ]
+}

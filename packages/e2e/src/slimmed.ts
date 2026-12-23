@@ -7,6 +7,18 @@
 const NOISE =
   /^(?:profileimageurl\w*|\w+format|legacyfiles(?:last)?|enableaitools|enabledaiactions|displayoptions|modicon)$/;
 
+/**
+ * Fields the server turns from Unix seconds into ISO 8601 instants; the mock fixtures hold the raw numbers.
+ * Durations (`timelimit`, `timeduration`) are not instants and stay numbers.
+ */
+const INSTANT =
+  /^(?:time|date|created|modified|startdate|enddate|duedate|lastaccess|timestart|timefinish|timeopen|timeclose|timecreated|timemodified|timecompleted|timestamp)$/;
+
+const asInstant = (key: string, value: unknown): unknown =>
+  INSTANT.test(key) && typeof value === 'number' && value > 1_000_000_000
+    ? new Date(value * 1000).toISOString().replace(/\.\d{3}Z$/, '+00:00')
+    : value;
+
 const plain = (value: unknown): value is Record<string, unknown> =>
   typeof value === 'object' && value !== null && Object.getPrototypeOf(value) === Object.prototype;
 
@@ -22,7 +34,7 @@ export function slimmed<T>(value: T): T {
   return Object.fromEntries(
     Object.entries(value)
       .filter(([key]) => !NOISE.test(key))
-      .map(([key, item]) => [key, slimmed(item)] as const)
+      .map(([key, item]) => [key, asInstant(key, slimmed(item))] as const)
       .filter(([key, item]) => !empty(key, item)),
   ) as T;
 }

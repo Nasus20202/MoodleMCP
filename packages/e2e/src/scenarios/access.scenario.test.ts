@@ -13,7 +13,9 @@ describe('access follows the Moodle account', () => {
 
   it('shows each student only the courses they are enrolled in', async () => {
     const bob = await clientFor('bob');
-    const courses = JSON.parse(await text(bob, 'list_courses')) as { shortname: string }[];
+    const { courses } = JSON.parse(await text(bob, 'list_courses')) as {
+      courses: { shortname: string }[];
+    };
     expect(courses.map((c) => c.shortname)).toEqual(['DB102']);
   });
 

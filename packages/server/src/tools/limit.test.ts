@@ -48,6 +48,8 @@ describe('list_quizzes', () => {
       browsersecurity: '-',
     };
     expect(pickQuizzes({ quizzes: [quiz], warnings: [] })).toEqual({
+      total: 1,
+      count: 1,
       quizzes: [{ id: 1, name: 'Q', timeclose: 5, timelimit: 60, attempts: 2 }],
       warnings: [],
     });

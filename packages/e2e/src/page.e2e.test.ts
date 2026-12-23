@@ -37,12 +37,14 @@ describe('pages and other activities against a mock Moodle', () => {
       // A label's intro is its text, which comes back as Markdown rather than HTML.
       const items = (alg as unknown as Record<string, Record<string, unknown>[]>)[key] ?? [];
       const expected = items.map((i) => (type === 'label' ? { ...i, intro: '### Exam in January' } : i));
-      expect(JSON.parse(textOf(result))).toEqual(slimmed({ [key]: expected, warnings: [] }));
+      expect(JSON.parse(textOf(result))).toEqual(
+        slimmed({ total: expected.length, count: expected.length, [key]: expected, warnings: [] }),
+      );
     });
 
     it('says "none" with an empty list for a course that has none, not an empty answer', async () => {
       const result = await alice().call('list_activities', { course_id: COURSE_DB, type: 'glossary' });
-      expect(JSON.parse(textOf(result))).toEqual({ glossaries: [] });
+      expect(JSON.parse(textOf(result))).toEqual({ total: 0, count: 0, glossaries: [] });
     });
 
     it('lists pages without their bodies, which get_page then reads', async () => {
