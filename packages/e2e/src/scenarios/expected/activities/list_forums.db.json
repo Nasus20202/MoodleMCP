@@ -1,14 +1,18 @@
-[
-  {
-    "id": 2,
-    "coursemodule": 17,
-    "course": 3,
-    "name": "Database questions",
-    "intro": "Test forum 2",
-    "type": "general",
-    "timemodified": "@seeded",
-    "cmid": 17,
-    "numdiscussions": 0,
-    "showimmediately": false
-  }
-]
+{
+  "total": 1,
+  "count": 1,
+  "forums": [
+    {
+      "id": 2,
+      "coursemodule": 17,
+      "course": 3,
+      "name": "Database questions",
+      "intro": "Test forum 2",
+      "type": "general",
+      "timemodified": "@seeded",
+      "cmid": 17,
+      "numdiscussions": 0,
+      "showimmediately": false
+    }
+  ]
+}

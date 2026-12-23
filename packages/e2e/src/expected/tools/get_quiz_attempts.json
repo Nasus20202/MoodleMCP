@@ -6,7 +6,9 @@
       "userid": 42,
       "state": "finished",
       "sumgrades": 7,
-      "timefinish": 1761100000
+      "timefinish": "2025-10-22T02:26:40+00:00"
     }
-  ]
+  ],
+  "total": 1,
+  "count": 1
 }

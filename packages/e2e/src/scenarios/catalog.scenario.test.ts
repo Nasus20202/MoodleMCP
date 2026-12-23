@@ -24,11 +24,11 @@ describe('site, courses and outline', () => {
   });
 
   it('list_courses has each enrolled course with its names and summary', async () => {
-    const list = await json<{ id: number }[]>(alice, 'list_courses');
-    expectResponse(
-      'catalog/list_courses',
-      [...list].sort((a, b) => a.id - b.id),
-    );
+    const result = await json<{ courses: { id: number }[] }>(alice, 'list_courses');
+    expectResponse('catalog/list_courses', {
+      ...result,
+      courses: [...result.courses].sort((a, b) => a.id - b.id),
+    });
   });
 
   it('search_courses finds by name or short name, with the teacher, and says when nothing matches', async () => {

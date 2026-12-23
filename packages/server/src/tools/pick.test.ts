@@ -58,19 +58,23 @@ describe('pickCourses', () => {
   });
 
   it('keeps what picks a course, with a short summary, and drops pictures and settings', () => {
-    expect(pickCourses([course(1, { hidden: false, startdate: 5, progress: 50, lastaccess: 9 })])).toEqual([
-      {
-        id: 1,
-        shortname: 'C1',
-        fullname: 'Course 1',
-        summary: 'long',
-        visible: 1,
-        hidden: false,
-        startdate: 5,
-        progress: 50,
-        lastaccess: 9,
-      },
-    ]);
+    expect(pickCourses([course(1, { hidden: false, startdate: 5, progress: 50, lastaccess: 9 })])).toEqual({
+      total: 1,
+      count: 1,
+      courses: [
+        {
+          id: 1,
+          shortname: 'C1',
+          fullname: 'Course 1',
+          summary: 'long',
+          visible: 1,
+          hidden: false,
+          startdate: 5,
+          progress: 50,
+          lastaccess: 9,
+        },
+      ],
+    });
   });
 
   it('lists courses the user has not hidden first and keeps every course', () => {
@@ -80,7 +84,7 @@ describe('pickCourses', () => {
       course(3),
       course(4, { hidden: true }),
     ]);
-    expect((result as { id: number }[]).map((c) => c.id)).toEqual([2, 3, 1, 4]);
+    expect((result as { courses: { id: number }[] }).courses.map((c) => c.id)).toEqual([2, 3, 1, 4]);
   });
 
   it('passes anything of another shape through unchanged', () => {
@@ -101,6 +105,8 @@ describe('pickQuizzes', () => {
       browsersecurity: '-',
     };
     expect(pickQuizzes({ quizzes: [quiz], warnings: [] })).toEqual({
+      total: 1,
+      count: 1,
       quizzes: [{ id: 1, name: 'Q', timeclose: 5, timelimit: 60, attempts: 2, intro: 'Be **quick**' }],
       warnings: [],
     });
@@ -124,7 +130,7 @@ describe('pickEvents page furniture', () => {
       isloggedin: true,
       courseid: 1,
     };
-    expect(pickEvents(view)).toEqual({ events: [], firstid: 1, lastid: 2 });
+    expect(pickEvents(view)).toEqual({ events: [], total: 0, count: 0, firstid: 1, lastid: 2 });
   });
 });
 
@@ -156,6 +162,8 @@ describe('pickEvents', () => {
 
   it('keeps what, when and what to do, and drops edit links, icons and the whole course record', () => {
     expect(pickEvents({ events: [event], firstid: 9 })).toEqual({
+      total: 1,
+      count: 1,
       events: [
         {
           id: 9,
@@ -196,6 +204,8 @@ describe('pickGrades', () => {
     expect(
       pickGrades({ usergrades: [{ courseid: 3, userid: 9, gradeitems: [item] }], warnings: [] }),
     ).toEqual({
+      total: 1,
+      count: 1,
       usergrades: [
         {
           courseid: 3,
@@ -239,6 +249,8 @@ describe('pickCompletion', () => {
       ],
     };
     expect(pickCompletion({ statuses: [status], warnings: [] })).toEqual({
+      total: 1,
+      count: 1,
       statuses: [
         {
           cmid: 5,
@@ -256,6 +268,8 @@ describe('pickCompletion', () => {
 
   it('copes with a status that has no rules', () => {
     expect(pickCompletion({ statuses: [{ cmid: 1, state: 0 }] })).toEqual({
+      total: 1,
+      count: 1,
       statuses: [{ cmid: 1, state: 0 }],
     });
   });
@@ -353,6 +367,8 @@ describe('pickAssignments', () => {
       ],
     });
     expect(result).toEqual({
+      total: 1,
+      count: 1,
       courses: [
         {
           id: 1,
@@ -376,7 +392,11 @@ describe('pickForums', () => {
   it('drops forum settings and keeps the ids and what the forum is', () => {
     expect(
       pickForums([{ id: 1, cmid: 2, name: 'News', type: 'news', numdiscussions: 3, rsstype: 0, scale: 0 }]),
-    ).toEqual([{ id: 1, cmid: 2, name: 'News', type: 'news', numdiscussions: 3 }]);
+    ).toEqual({
+      total: 1,
+      count: 1,
+      forums: [{ id: 1, cmid: 2, name: 'News', type: 'news', numdiscussions: 3 }],
+    });
   });
 });
 
@@ -401,6 +421,8 @@ describe('pickNotifications', () => {
       ],
     });
     expect(result).toEqual({
+      total: 1,
+      count: 1,
       unreadcount: 1,
       notifications: [
         {
@@ -432,6 +454,8 @@ describe('forum, search and quiz attempt shapes', () => {
         ],
       }),
     ).toEqual({
+      total: 1,
+      count: 1,
       posts: [
         {
           id: 1,
@@ -449,6 +473,8 @@ describe('forum, search and quiz attempt shapes', () => {
         discussions: [{ id: 1, discussion: 7, message: '<p>Hi <b>all</b></p>', mailed: 0 }],
       }),
     ).toEqual({
+      total: 1,
+      count: 1,
       discussions: [{ id: 1, discussion: 7, message: 'Hi **all**' }],
     });
   });
@@ -467,7 +493,11 @@ describe('forum, search and quiz attempt shapes', () => {
           },
         ],
       }),
-    ).toEqual({ total: 1, courses: [{ id: 2, fullname: 'F', summary: 'S', contacts: [{ id: 3 }] }] });
+    ).toEqual({
+      total: 1,
+      count: 1,
+      courses: [{ id: 2, fullname: 'F', summary: 'S', contacts: [{ id: 3 }] }],
+    });
   });
 
   it('keeps the state, score and times of a quiz attempt', () => {
@@ -476,6 +506,8 @@ describe('forum, search and quiz attempt shapes', () => {
         attempts: [{ id: 4, state: 'finished', sumgrades: 7, layout: '1,0', uniqueid: 9 }],
       }),
     ).toEqual({
+      total: 1,
+      count: 1,
       attempts: [{ id: 4, state: 'finished', sumgrades: 7 }],
     });
   });

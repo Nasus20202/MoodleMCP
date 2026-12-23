@@ -397,7 +397,7 @@ describe('OAuth enabled', () => {
       const client = McpClient.bearer(world.worker, tokens.access_token);
 
       expect((await client.listTools()).length).toBeGreaterThan(20);
-      const courses = await client.json<{ id: number }[]>('list_courses');
+      const { courses } = await client.json<{ courses: { id: number }[] }>('list_courses');
       expect(courses.map((c) => c.id)).toContain(COURSE_DB);
       for (const call of world.moodle.restCalls.slice(1)) expect(call.token).toBe(ALICE.token);
       expect(world.moodle.restCalls[0]?.url.href.startsWith(SITE_URL)).toBe(true);

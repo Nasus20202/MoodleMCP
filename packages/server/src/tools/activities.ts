@@ -59,7 +59,9 @@ export const listActivitiesTool = defineCustomTool({
     const { fn, key, describe } = KINDS[type];
     const result = await client.call<Fields>(fn, { 'courseids[0]': course_id });
     const list = result[key];
-    const shaped = Array.isArray(list) ? { ...result, [key]: list.map(describe) } : result;
+    const shaped = Array.isArray(list)
+      ? { ...result, total: list.length, count: list.length, [key]: list.map(describe) }
+      : result;
     return renderResult(client, slimMoodle(shaped));
   },
 });

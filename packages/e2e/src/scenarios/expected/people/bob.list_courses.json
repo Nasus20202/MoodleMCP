@@ -1,12 +1,16 @@
-[
-  {
-    "id": 3,
-    "shortname": "DB102",
-    "fullname": "Databases",
-    "visible": 1,
-    "hidden": false,
-    "startdate": "@stamped",
-    "enddate": 0,
-    "summary": "Relational modelling and SQL."
-  }
-]
+{
+  "total": 1,
+  "count": 1,
+  "courses": [
+    {
+      "id": 3,
+      "shortname": "DB102",
+      "fullname": "Databases",
+      "visible": 1,
+      "hidden": false,
+      "startdate": "@stamped",
+      "enddate": 0,
+      "summary": "Relational modelling and SQL."
+    }
+  ]
+}

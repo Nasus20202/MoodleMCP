@@ -1,10 +1,14 @@
-[
-  {
-    "id": 3,
-    "course": 101,
-    "cmid": 2020,
-    "name": "Announcements",
-    "type": "news",
-    "numdiscussions": 1
-  }
-]
+{
+  "total": 1,
+  "count": 1,
+  "forums": [
+    {
+      "id": 3,
+      "course": 101,
+      "cmid": 2020,
+      "name": "Announcements",
+      "type": "news",
+      "numdiscussions": 1
+    }
+  ]
+}

@@ -252,6 +252,8 @@ describe('list_activities', () => {
     const label = setup(() => ({ labels: [item] }));
     const labels = await callTool(label.app, ToolName.ListActivities, { course_id: 3, type: 'label' });
     expect(JSON.parse(labels.body.result?.content?.[0]?.text ?? '')).toEqual({
+      total: 1,
+      count: 1,
       labels: [{ id: 1, intro: 'x', intro_files: 2 }],
     });
     const resource = setup(() => ({ resources: [{ ...item, contentfiles: [{ fileurl: 'u' }] }] }));
@@ -265,6 +267,10 @@ describe('list_activities', () => {
   it('answers with an empty list, not nothing, when the course has none', async () => {
     const { app } = setup(() => ({ glossaries: [], warnings: [] }));
     const { body } = await callTool(app, ToolName.ListActivities, { course_id: 3, type: 'glossary' });
-    expect(JSON.parse(body.result?.content?.[0]?.text ?? '')).toEqual({ glossaries: [] });
+    expect(JSON.parse(body.result?.content?.[0]?.text ?? '')).toEqual({
+      total: 0,
+      count: 0,
+      glossaries: [],
+    });
   });
 });

@@ -8,7 +8,7 @@
           "cmid": 2001,
           "course": 101,
           "name": "Homework 1",
-          "duedate": 1762000000,
+          "duedate": "2025-11-01T12:26:40+00:00",
           "intro": "Implement quicksort.",
           "introattachments": [
             {
@@ -18,11 +18,13 @@
               "filesize": 37,
               "fileurl": "https://moodle.example.edu/2025/webservice/pluginfile.php/301/mod_resource/content/1/notes.txt",
               "mimetype": "text/plain",
-              "timemodified": 1760000000
+              "timemodified": "2025-10-09T08:53:20+00:00"
             }
           ]
         }
       ]
     }
-  ]
+  ],
+  "total": 1,
+  "count": 1
 }

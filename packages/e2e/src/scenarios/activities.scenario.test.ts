@@ -102,6 +102,10 @@ describe('quiz, forums and the other activities', () => {
   });
 
   it('get_course_completion is empty for a course that does not track completion', async () => {
-    expect(await json(alice, 'get_course_completion', { course_id: courses.alg })).toEqual({ statuses: [] });
+    expect(await json(alice, 'get_course_completion', { course_id: courses.alg })).toEqual({
+      total: 0,
+      count: 0,
+      statuses: [],
+    });
   });
 });

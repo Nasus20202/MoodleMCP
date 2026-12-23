@@ -5,8 +5,10 @@
       "discussion": 12,
       "name": "Exam date",
       "userfullname": "Prof. Turing",
-      "created": 1761000000,
+      "created": "2025-10-20T22:40:00+00:00",
       "message": "The exam is on 20 January."
     }
-  ]
+  ],
+  "total": 1,
+  "count": 1
 }
