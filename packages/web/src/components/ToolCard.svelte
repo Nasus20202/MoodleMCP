@@ -26,7 +26,7 @@
           <dt>
             <code class="param-name">{arg.name}</code>
             <span class="param-type">{arg.type}</span>
-            <span class="param-flag" class:param-required={arg.required}>
+            <span class={['param-flag', { 'param-required': arg.required }]}>
               {arg.required ? 'required' : 'optional'}
             </span>
           </dt>

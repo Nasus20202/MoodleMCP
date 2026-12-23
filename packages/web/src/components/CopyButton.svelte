@@ -24,9 +24,7 @@
 
 <button
   type="button"
-  class="btn btn-secondary"
-  class:btn-disabled={disabled}
-  class:w-full={block}
+  class={['btn btn-secondary', { 'btn-disabled': disabled, 'w-full': block }]}
   {disabled}
   onclick={copy}
 >
