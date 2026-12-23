@@ -1,5 +1,4 @@
-import type { McpClient } from '../mcp.ts';
-import { textOf } from '../mcp.ts';
+import { type McpClient, textOf } from '@mcp-commons/e2e';
 
 /** Ids of one activity in a `get_course_contents` outline, which a model reads to pick the next tool's input. */
 export interface OutlineEntry {

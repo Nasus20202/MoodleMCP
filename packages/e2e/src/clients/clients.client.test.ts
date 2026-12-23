@@ -2,15 +2,23 @@ import { mkdirSync, mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
+import {
+  authorizationUrl,
+  type FakeModel,
+  McpClient,
+  run,
+  type RunResult,
+  type Stack,
+  startFakeModel,
+  startStack,
+  type Step,
+} from '@mcp-commons/e2e';
 import { afterAll, beforeAll, describe, expect, inject, it } from 'vitest';
 
-import { type Stack, startStack } from '../browser/stack.ts';
-import { McpClient } from '../mcp.ts';
-import { ALICE, COURSE_ALG, FILE_URLS, IDS } from '../mock/data.ts';
+import { ALICE, COURSE_ALG, FILE_URLS, IDS, SITE_URL } from '../mock/data.ts';
+import { mockSites } from '../mock/moodle.ts';
 import { type ClientDriver, DRIVERS, installed } from './drivers.ts';
-import { type FakeModel, startFakeModel, type Step } from './fake-model.ts';
-import { approveAuthorization, authorizationUrl } from './oauth.ts';
-import { run, type RunResult } from './run.ts';
+import { approveAuthorization } from './oauth.ts';
 
 /*
  * The verification matrix: each coding-agent CLI (rows) is pointed at the real Worker over HTTP, once with the
@@ -83,7 +91,7 @@ const environment = (driver: ClientDriver, setup: Parameters<ClientDriver['env']
 
 describe.each(MATRIX)('$name', ({ driver, auth }) => {
   const version = installed(driver.command);
-  let stack: Stack;
+  let stack: Stack<ReturnType<typeof mockSites>['network']>;
   let model: FakeModel;
   let result: RunResult;
   let signIn: RunResult | undefined;
@@ -100,12 +108,19 @@ describe.each(MATRIX)('$name', ({ driver, auth }) => {
         home = mkdtempSync(join(tmpdir(), `mcp-client-${driver.command}-`));
         const cwd = join(home, 'work');
         mkdirSync(cwd);
-        stack = await startStack({ bundleDir: inject('bundleDir'), webDir: inject('webDir'), oauth: true });
+        stack = await startStack({
+          bundleDir: inject('bundleDir'),
+          webDir: inject('webDir'),
+          name: 'moodle-mcp',
+          network: () => mockSites().network,
+          env: { MOODLE_URL: SITE_URL, ALLOWED_MOODLE_HOSTS: '*' },
+          oauth: true,
+        });
         model = await startFakeModel(driver.invoker, CASES);
         const setup = {
           modelUrl: model.url,
           mcpUrl: `${stack.url}/mcp`,
-          token: auth === 'token' ? ALICE.token : undefined,
+          credential: auth === 'token' ? ALICE.token : undefined,
           home,
         };
         const env = environment(driver, setup);
@@ -128,8 +143,8 @@ describe.each(MATRIX)('$name', ({ driver, auth }) => {
         }
 
         result = await run(driver.command, driver.args(setup), { env, cwd, timeoutMs: RUN_TIMEOUT_MS });
-        moodleCalls = stack.moodle.restCalls.map((call) => ({ fn: call.fn, token: call.token }));
-        downloads = stack.moodle.requests.filter((r) => r.kind === 'file').map((r) => r.token);
+        moodleCalls = stack.network.moodle.restCalls.map((call) => ({ fn: call.fn, token: call.token }));
+        downloads = stack.network.moodle.requests.filter((r) => r.kind === 'file').map((r) => r.token);
       },
       RUN_TIMEOUT_MS * 2 + 10_000,
     );

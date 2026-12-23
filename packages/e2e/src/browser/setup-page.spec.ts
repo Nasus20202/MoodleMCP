@@ -1,8 +1,8 @@
+import { McpClient } from '@mcp-commons/e2e';
 import type { ToolsResponse } from '@moodle-mcp/shared';
 import type { Page } from '@playwright/test';
 import QRCode from 'qrcode';
 
-import { McpClient } from '../mcp.ts';
 import { ALICE, BOB, OTHER_SITE_URL, SITE_URL } from '../mock/data.ts';
 import { expect, test } from './fixtures.ts';
 
@@ -95,7 +95,7 @@ test.describe('setup page (no OAuth)', () => {
       data: { jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'get_site_info', arguments: {} } },
     });
     expect(await response.text()).toContain(`\\"userid\\":${BOB.id}`);
-    expect(stack.moodle.restCalls[0]?.token).toBe(BOB.token);
+    expect(stack.network.moodle.restCalls[0]?.token).toBe(BOB.token);
   });
 
   test('adds the site header only when the site differs from the default', async ({ page }) => {
@@ -143,12 +143,12 @@ test.describe('setup page (no OAuth)', () => {
     };
 
     test('exchanges the login key in the QR code for a token through the server', async ({ page, stack }) => {
-      stack.moodle.issueQrKey('browser-key', ALICE);
+      stack.network.moodle.issueQrKey('browser-key', ALICE);
       await upload(page, await qrPng(`moodlemobile://${SITE_URL}?qrlogin=browser-key&userid=${ALICE.id}`));
       await expect(page.getByText('✓ Token ready')).toBeVisible();
 
       // The key was spent on the mock Moodle, and the token it returned now works on /mcp.
-      expect(stack.moodle.requests.some((r) => r.kind === 'ajax')).toBe(true);
+      expect(stack.network.moodle.requests.some((r) => r.kind === 'ajax')).toBe(true);
       await page.getByRole('button', { name: 'Show' }).first().click();
       await expect(page.locator('code', { hasText: 'Authorization: Bearer' })).toContainText(ALICE.token);
       const client = new McpClient(stack.worker, { Authorization: `Bearer ${ALICE.token}` });

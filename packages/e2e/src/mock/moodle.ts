@@ -1,4 +1,6 @@
 import {
+  ALICE,
+  BOB,
   CHOICE_RESULTS,
   COMPLETION,
   CONVERSATIONS,
@@ -17,9 +19,12 @@ import {
   memberOf,
   type MockUser,
   NOTIFICATIONS,
+  OTHER_SITE_URL,
+  OTHER_SITE_USER,
   POSTS,
   QUIZ_ATTEMPTS,
   QUIZ_REVIEW,
+  SITE_URL,
   SUBMISSION,
   UPCOMING,
   USER_PROFILES,
@@ -491,9 +496,15 @@ const exceptionBody = (error: MoodleException) => ({
 export class MockNetwork {
   readonly sites: MockMoodle[];
   readonly stray: URL[] = [];
+  /** The Worker's default site. */
+  readonly moodle: MockMoodle;
+  /** A second institution, which callers may select with the site header when the Worker allows it. */
+  readonly other: MockMoodle;
 
-  constructor(...sites: MockMoodle[]) {
-    this.sites = sites;
+  constructor(moodle: MockMoodle, other: MockMoodle) {
+    this.moodle = moodle;
+    this.other = other;
+    this.sites = [moodle, other];
   }
 
   reset(): void {
@@ -509,4 +520,11 @@ export class MockNetwork {
     this.stray.push(url);
     return new Response('Unknown host', { status: 502 });
   };
+}
+
+/** The two mock Moodle sites (the default and another) and the network between them, freshly made. */
+export function mockSites(): { moodle: MockMoodle; other: MockMoodle; network: MockNetwork } {
+  const moodle = new MockMoodle({ url: SITE_URL, users: [ALICE, BOB] });
+  const other = new MockMoodle({ url: OTHER_SITE_URL, users: [OTHER_SITE_USER] });
+  return { moodle, other, network: new MockNetwork(moodle, other) };
 }

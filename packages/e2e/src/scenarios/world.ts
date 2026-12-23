@@ -1,10 +1,10 @@
+import { type RunningWorker, startWorker } from '@mcp-commons/e2e';
 import { afterAll, beforeAll, beforeEach, inject } from 'vitest';
 
 import { queryDatabase, SCENARIO_SITE } from '../moodle/docker.ts';
 import { ContainerNetwork } from '../moodle/forward.ts';
 import { sendToContainer } from '../moodle/http.ts';
 import type { Seed } from '../moodle/seed.ts';
-import { type RunningWorker, startWorker } from '../worker.ts';
 
 export interface Scenario {
   worker: RunningWorker;
@@ -41,8 +41,10 @@ export function useScenario(env: Record<string, string> = {}): Scenario {
   beforeAll(async () => {
     scenario.worker = await startWorker({
       bundleDir: inject('bundleDir'),
+      name: 'moodle-mcp',
       network,
-      env: { MOODLE_URL: SCENARIO_SITE, ...env },
+      defaults: { MOODLE_URL: SCENARIO_SITE, ALLOWED_MOODLE_HOSTS: '' },
+      env,
     });
   });
   afterAll(async () => {

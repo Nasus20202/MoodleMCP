@@ -1,4 +1,5 @@
-import type { Outbound } from '../worker.ts';
+import type { Outbound } from '@mcp-commons/e2e';
+
 import { sendToContainer } from './http.ts';
 
 /** One request the Worker sent to the container. */

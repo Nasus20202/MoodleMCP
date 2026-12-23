@@ -1,11 +1,11 @@
 import { createHash } from 'node:crypto';
 
+import { McpClient, type Stack } from '@mcp-commons/e2e';
 import type { Page } from '@playwright/test';
 
-import { McpClient } from '../mcp.ts';
 import { ALICE, BOB, OTHER_SITE_URL, OTHER_SITE_USER, SITE_URL } from '../mock/data.ts';
+import type { MockNetwork } from '../mock/moodle.ts';
 import { expect, test } from './fixtures.ts';
-import type { Stack } from './stack.ts';
 
 const VERIFIER = 'b'.repeat(64);
 /** Where the connector would receive the code: a loopback address, which OAuth allows over plain http. */
@@ -14,7 +14,11 @@ const CALLBACK_PATH = '/connector/callback';
 test.use({ oauth: true });
 
 /** Registers a client, starts an authorization for it and returns what the redirect must carry. */
-async function startAuthorization(page: Page, stack: Stack, redirectUri = `${stack.url}${CALLBACK_PATH}`) {
+async function startAuthorization(
+  page: Page,
+  stack: Stack<MockNetwork>,
+  redirectUri = `${stack.url}${CALLBACK_PATH}`,
+) {
   const registered = await page.request.post('/oauth/register', {
     data: { redirect_uris: [`${stack.url}${CALLBACK_PATH}`], client_name: 'Browser test' },
   });
@@ -58,7 +62,7 @@ test('a user signs in on the consent page and the connector gets working tokens'
   await submit(page, ALICE.token);
   const url = await callbackUrl(page);
   expect(url.searchParams.get('state')).toBe('browser-state');
-  expect(stack.moodle.restCalls.map((r) => r.fn)).toEqual(['core_webservice_get_site_info']);
+  expect(stack.network.moodle.restCalls.map((r) => r.fn)).toEqual(['core_webservice_get_site_info']);
 
   // The connector redeems the code, then talks MCP as Alice.
   const tokens = await page.request.post('/oauth/token', {
@@ -85,15 +89,15 @@ test('the site field starts at the default and can be changed to another allowed
 
   await submit(page, OTHER_SITE_USER.token, OTHER_SITE_URL);
   await callbackUrl(page);
-  expect(stack.other.restCalls).toHaveLength(1);
-  expect(stack.moodle.requests).toHaveLength(0);
+  expect(stack.network.other.restCalls).toHaveLength(1);
+  expect(stack.network.moodle.requests).toHaveLength(0);
 });
 
 test('accepts the moodlemobile:// link in place of the token', async ({ page, stack }) => {
   await startAuthorization(page, stack);
   await submit(page, `moodlemobile://token=${Buffer.from(`s:::${BOB.token}:::p`).toString('base64')}`);
   await callbackUrl(page);
-  expect(stack.moodle.restCalls[0]?.token).toBe(BOB.token);
+  expect(stack.network.moodle.restCalls[0]?.token).toBe(BOB.token);
 });
 
 test('keeps the user on the page, with an explanation, when Moodle rejects the token', async ({
@@ -114,7 +118,7 @@ test('keeps the user on the page, with an explanation, when Moodle rejects the t
 
 test('says so when the site cannot be reached', async ({ page, stack }) => {
   await startAuthorization(page, stack);
-  stack.moodle.down = true;
+  stack.network.moodle.down = true;
   await submit(page, ALICE.token);
   await expect(page.getByText('Could not reach that Moodle site')).toBeVisible();
 });

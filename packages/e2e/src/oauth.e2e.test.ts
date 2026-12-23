@@ -1,10 +1,9 @@
 import { createHash } from 'node:crypto';
 
+import { McpClient, OAUTH_SECRET, rpc, textOf } from '@mcp-commons/e2e';
 import { describe, expect, it } from 'vitest';
 
-import { McpClient, rpc, textOf } from './mcp.ts';
 import { ALICE, BOB, COURSE_DB, OTHER_SITE_URL, OTHER_SITE_USER, SITE_URL } from './mock/data.ts';
-import { OAUTH_SECRET } from './worker.ts';
 import { useWorld, type World } from './world.ts';
 
 const REDIRECT = 'https://chat.example.com/callback';

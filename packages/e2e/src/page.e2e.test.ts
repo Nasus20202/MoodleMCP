@@ -1,6 +1,6 @@
+import { McpClient, textOf, type ToolResult } from '@mcp-commons/e2e';
 import { describe, expect, it } from 'vitest';
 
-import { McpClient, textOf, type ToolResult } from './mcp.ts';
 import {
   ALICE,
   BIG_PAGE_HTML,
