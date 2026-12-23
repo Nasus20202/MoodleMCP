@@ -1,3 +1,4 @@
+import { Kind, limitResult as sharedLimitResult, type ToolContent, type ToolKind } from '@mcp-commons/worker';
 import type * as z from 'zod/v4';
 
 import { extractEmbeddedImages } from '../files/embedded-images.ts';
@@ -8,12 +9,7 @@ import type { MoodleFunction } from '../moodle/functions.ts';
 import type { ToolName } from './names.ts';
 import { slimMoodle, tidyToJson } from './tidy.ts';
 
-/** One block of a tool result, as MCP clients receive it. */
-export type ToolContent =
-  | { type: 'text'; text: string }
-  | { type: 'image'; data: string; mimeType: string }
-  | { type: 'audio'; data: string; mimeType: string }
-  | { type: 'resource'; resource: { uri: string; mimeType?: string; blob: string } };
+export type { ToolContent, ToolKind };
 
 /** Says where the pictures that came with a result are: numbered `data-image` marks in the text. */
 export function imageNote(attached: number, skipped: number): string {
@@ -38,6 +34,8 @@ export interface ToolContext {
 export interface ToolDefinition {
   readonly name: ToolName;
   readonly description: string;
+  /** Every Moodle tool only reads. */
+  readonly kind: ToolKind;
   readonly input: z.ZodObject;
   /** Validates `rawInput` and runs the tool. Throws on invalid input or Moodle errors. */
   execute(context: ToolContext, rawInput: unknown): Promise<ToolContent[]>;
@@ -67,37 +65,16 @@ export function defineTool<Schema extends z.ZodObject>(spec: ToolSpec<Schema>): 
   });
 }
 
-/**
- * The most characters of JSON a tool returns. Clients cut a tool result at about 25,000 tokens (roughly 100,000
- * characters), and a cut they make leaves the model without a word about what is missing.
- */
-export const MAX_RESULT_CHARS = 80_000;
+export { MAX_RESULT_CHARS } from '@mcp-commons/worker';
 
-/**
- * A result longer than {@link MAX_RESULT_CHARS}, cut there, saying so and how to ask for less. The cut text sits
- * inside a JSON string, where quotes and backslashes take two characters, so it is sized to fit once escaped.
- */
-export function limitResult(text: string): string {
-  if (text.length <= MAX_RESULT_CHARS) return text;
-  const wrap = (shown: number) =>
-    JSON.stringify({
-      truncated: true,
-      total_chars: text.length,
-      shown_chars: shown,
-      note:
-        'This result is longer than a client can usually take, so only its beginning is shown (`partial`, cut ' +
-        "mid-way). Ask for something narrower: another tool for one kind of activity or one activity, or the tool's " +
-        'offset and limit when it has them.',
-      partial: text.slice(0, shown),
-    });
-  let shown = MAX_RESULT_CHARS - 500;
-  let out = wrap(shown);
-  while (out.length > MAX_RESULT_CHARS) {
-    shown -= out.length - MAX_RESULT_CHARS + 100;
-    out = wrap(shown);
-  }
-  return out;
-}
+/** A result longer than the shared cap, cut there, saying so and how to ask for less. */
+export const limitResult = (text: string): string =>
+  sharedLimitResult(
+    text,
+    'This result is longer than a client can usually take, so only its beginning is shown (`partial`, cut ' +
+      "mid-way). Ask for something narrower: another tool for one kind of activity or one activity, or the tool's " +
+      'offset and limit when it has them.',
+  );
 
 /**
  * Turns a Moodle result into content blocks: tidied JSON, then the pictures pasted into its HTML as image
@@ -131,6 +108,7 @@ export function defineCustomTool<Schema extends z.ZodObject>(spec: CustomToolSpe
   return {
     name: spec.name,
     description: spec.description,
+    kind: Kind.Read,
     input: spec.input,
     execute: (context, rawInput) => spec.run(context, spec.input.parse(rawInput)),
   };
