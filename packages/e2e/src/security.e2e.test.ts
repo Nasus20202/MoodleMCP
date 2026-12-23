@@ -1,9 +1,8 @@
+import { McpClient, OAUTH_SECRET } from '@mcp-commons/e2e';
 import { describe, expect, it } from 'vitest';
 
-import { McpClient } from './mcp.ts';
 import { ALICE, BOB, COURSE_ALG, FILE_URLS, IDS, OTHER_SITE_USER, SITE_URL } from './mock/data.ts';
 import { IMPLEMENTED_FUNCTIONS } from './mock/moodle.ts';
-import { OAUTH_SECRET } from './worker.ts';
 import { useWorld } from './world.ts';
 
 /** Every tool with arguments that make it run, so the whole surface can be exercised at once. */

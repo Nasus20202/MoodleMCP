@@ -1,6 +1,6 @@
+import { McpClient } from '@mcp-commons/e2e';
 import { beforeAll, describe, expect, it } from 'vitest';
 
-import { McpClient } from '../mcp.ts';
 import { expectedResponse } from './golden.ts';
 import { json, text } from './helpers.ts';
 import { useScenario } from './world.ts';

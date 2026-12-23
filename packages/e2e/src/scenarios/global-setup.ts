@@ -1,6 +1,6 @@
+import { bundleWorker } from '@mcp-commons/e2e';
 import type { TestProject } from 'vitest/node';
 
-import { bundleWorker } from '../build.ts';
 import { removeLeftovers, startMoodle } from '../moodle/docker.ts';
 import type { Seed } from '../moodle/seed.ts';
 

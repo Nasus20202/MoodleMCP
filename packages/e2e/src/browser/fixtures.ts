@@ -1,41 +1,12 @@
-import { test as base } from '@playwright/test';
+import { browserFixtures } from '@mcp-commons/e2e';
 
-import { type Stack, startStack } from './stack.ts';
+import { SITE_URL } from '../mock/data.ts';
+import { mockSites } from '../mock/moodle.ts';
 
-interface WorkerFixtures {
-  /** Whether the deployment has OAuth enabled (an `OAUTH_SECRET`). Set per file with `test.use`. */
-  oauth: boolean;
-  stack: Stack;
-}
-
-interface TestFixtures {
-  /** Forgets what the previous test did to the mock Moodle. */
-  resetMock: undefined;
-}
-
-export const test = base.extend<TestFixtures, WorkerFixtures>({
-  oauth: [false, { option: true, scope: 'worker' }],
-  stack: [
-    async ({ oauth }, use) => {
-      const bundleDir = process.env.E2E_BUNDLE_DIR;
-      const webDir = process.env.E2E_WEB_DIR;
-      if (!(bundleDir && webDir)) throw new Error('The Playwright global setup did not run');
-      const stack = await startStack({ bundleDir, webDir, oauth });
-      await use(stack);
-      await stack.stop();
-    },
-    { scope: 'worker' },
-  ],
-  baseURL: async ({ stack }, use) => {
-    await use(stack.url);
-  },
-  resetMock: [
-    async ({ stack }, use) => {
-      stack.network.reset();
-      await use(undefined);
-    },
-    { auto: true },
-  ],
+export const test = browserFixtures({
+  name: 'moodle-mcp',
+  network: () => mockSites().network,
+  env: { MOODLE_URL: SITE_URL, ALLOWED_MOODLE_HOSTS: '*' },
 });
 
-export { expect } from '@playwright/test';
+export { expect } from '@mcp-commons/e2e';

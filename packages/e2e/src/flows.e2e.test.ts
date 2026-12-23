@@ -1,6 +1,6 @@
+import { McpClient, textOf } from '@mcp-commons/e2e';
 import { describe, expect, it } from 'vitest';
 
-import { McpClient, textOf } from './mcp.ts';
 import type { COURSES, DISCUSSIONS, POSTS, SUBMISSION } from './mock/data.ts';
 import { ALICE, BOB, COURSE_ALG, COURSE_DB, IDS } from './mock/data.ts';
 import { useWorld } from './world.ts';

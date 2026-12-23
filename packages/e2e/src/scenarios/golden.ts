@@ -1,7 +1,8 @@
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { expectMatchesFile } from '../expected.ts';
+import { expectMatchesFile } from '@mcp-commons/e2e';
+
 import type { Seed } from '../moodle/seed.ts';
 import { DAY, utc } from './helpers.ts';
 
