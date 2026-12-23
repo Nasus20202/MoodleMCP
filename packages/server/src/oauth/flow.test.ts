@@ -245,7 +245,7 @@ describe('consent rejections', () => {
       token: MOODLE_TOKEN,
       site: 'https://evil.example.org',
       respond: () => ({ userid: 1 }),
-      error: 'This Moodle site is not allowed on this server',
+      error: 'This Moodle is not allowed on this server',
       loggedSite: undefined,
     },
     {
