@@ -57,8 +57,7 @@
 <svelte:window onpaste={onPaste} />
 
 <label
-  class="dropzone"
-  class:dropzone-active={dragging}
+  class={['dropzone', { 'dropzone-active': dragging }]}
   ondragover={onDragOver}
   ondragleave={() => (dragging = false)}
   ondrop={onDrop}

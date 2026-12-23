@@ -51,8 +51,7 @@
       <button
         role="tab"
         aria-selected={tab === 'link'}
-        class="tab"
-        class:tab-active={tab === 'link'}
+        class={['tab', { 'tab-active': tab === 'link' }]}
         onclick={() => (tab = 'link')}
       >
         Browser sign-in
@@ -60,8 +59,7 @@
       <button
         role="tab"
         aria-selected={tab === 'qr'}
-        class="tab"
-        class:tab-active={tab === 'qr'}
+        class={['tab', { 'tab-active': tab === 'qr' }]}
         onclick={() => (tab = 'qr')}
       >
         QR screenshot
