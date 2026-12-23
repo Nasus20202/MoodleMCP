@@ -4,8 +4,12 @@ on:
   pull_request:
     types: [opened, synchronize, reopened, closed]
 
+# The reusable workflow comments the preview URL on the PR and deactivates the closed PR's deployment, so it
+# needs these grants; a reusable workflow cannot ask for more than its caller allows.
 permissions:
   contents: read
+  pull-requests: write
+  deployments: write
 
 # One preview per PR; a newer push supersedes a running deploy, but cleanup is never cancelled by a deploy.
 concurrency:
