@@ -291,7 +291,7 @@ it('refuses a body over the limit even without a Content-Length', async () => {
       controller.close();
     },
   });
-  const res = await app.request('/api/exchange', { method: 'POST', body, duplex: 'half' } as RequestInit);
+  const res = await app.request('/api/exchange', { method: 'POST', body, duplex: 'half' });
   expect(res.status).toBe(413);
 });
 
