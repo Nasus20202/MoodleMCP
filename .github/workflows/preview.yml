@@ -19,7 +19,7 @@ concurrency:
 jobs:
   preview:
     name: Preview
-    uses: Nasus20202/MCPCommons/.github/workflows/mcp-preview.yml@2e495cb478cf18dfc102ea026d6805b2f51468c1 # 1.37.0
+    uses: Nasus20202/MCPCommons/.github/workflows/mcp-preview.yml@c629aefb20a7078f65f220f5d77dae0d02c8c722 # 1.38.0
     with:
       secret-name: OAUTH_SECRET
     secrets:
