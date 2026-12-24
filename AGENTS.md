@@ -10,17 +10,20 @@ pnpm workspaces, TypeScript throughout (Node and pnpm versions are pinned in `.n
 - `packages/shared`: types and pure logic used by both sides (API bodies, header names, Moodle link parsing). Consumed as
   source, no build step.
 - `packages/server`: the Worker. Entry `src/worker.ts`; Hono app in `app.ts`; MCP endpoint `mcp.ts`; `moodle/` client and
-  function allow-list; `tools/`; `oauth/` and `routes/oauth.ts`.
-- `packages/web`: Svelte 5 + Tailwind 4, built by Vite into `packages/web/dist` and served as static assets. Besides the
+  function allow-list; `tools/`; `oauth/` and `routes/oauth.ts`. Shared Worker primitives (logger, HTTP middleware,
+  tool helpers, AES-GCM sealer, OAuth 2.1 routes) come from `@mcp-commons/worker`.
+- `packages/web`: Svelte 5 + Tailwind 4, built by Vite into `packages/web/dist` and served as static assets. Shared UI
+  components, router and API helpers come from `@mcp-commons/web`. Besides the
   setup page it holds the OAuth consent screen at `/connect` (`/oauth/authorize` redirects there; `/oauth/request` and
   `POST /oauth/authorize` are its JSON backend). `public/_headers` gives it a no-framing CSP.
 - `packages/e2e`: end-to-end tests. They run the bundled Worker in workerd (Miniflare) with the outbound network replaced
-  by a mock Moodle (`src/mock/`); `src/worker.ts` boots it, `src/world.ts` is the per-suite setup. Browser tests
+  by a mock Moodle (`src/mock/`); `@mcp-commons/e2e` boots the Worker and provides the fake model / CLI client harness,
+  and `src/world.ts` is the per-suite setup. Browser tests
   (Playwright, `src/browser/*.spec.ts`, run with `pnpm test:browser`) drive the built setup page and the OAuth
   consent page against the same stack. Client tests (`src/clients/*.client.test.ts`, `pnpm test:clients`, a CI job per
-  CLI) run the real Claude Code, Codex and opencode CLIs against the Worker: a scripted model (`fake-model.ts`, one
-  `Protocol` per model API) makes each call the tools, with the token configured or signed in via OAuth (the real consent page in Chromium; Claude Code's sign-in is driven
-  through its terminal UI by `claude-login.py`, which needs python3).
+  CLI) run the real Claude Code, Codex and opencode CLIs against the Worker: a scripted model (from `@mcp-commons/e2e`,
+  one `Protocol` per model API) makes each call the tools, with the token configured or signed in via OAuth (the real
+  consent page in Chromium; Claude Code's sign-in is driven through its terminal UI via python3).
   Rows are `drivers.ts` entries; they are skipped when the CLI is not installed unless `E2E_REQUIRE_CLIENTS` is set.
   A new tool needs no change there; add a `CASES` row only to cover a new kind of result.
   Scenario tests (`src/scenarios/*.scenario.test.ts`, `pnpm test:scenarios`, needs Docker) run the same Worker against a
@@ -115,8 +118,8 @@ argument comes from (`describe()` on the argument repeats it). A tool that is no
   objects with a matching type. Import local files with the `.ts` extension. Zod is imported as `zod/v4`.
 - Interfaces, not type aliases, for object shapes (an ESLint rule). An interface is not assignable to
   `Record<string, unknown>`; spread it where a record is needed.
-- Style is enforced by ESLint (type-aware) and Prettier; run `pnpm format` instead of fixing it by hand. `no-console` is an
-  error; the logger is the one place that may use the console.
+- Style is enforced by ESLint (type-aware) and Prettier via `@mcp-commons/config`; run `pnpm format` instead of fixing
+  it by hand. `no-console` is an error; the logger is the one place that may use the console.
 - Keep Svelte components thin: logic goes in `packages/web/src/lib` (or `shared`) where it is unit tested.
 - Tests sit next to the code (`*.test.ts`). Use `fakeMoodle` from `server/src/test-utils.ts` instead of the network,
   and `server/src/app-test-utils.ts` to drive the whole app (`rpc`, `callTool`).

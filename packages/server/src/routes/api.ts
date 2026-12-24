@@ -1,9 +1,9 @@
+import { limitBody } from '@mcp-commons/worker';
 import type { ConfigResponse, ExchangeResponse, ToolInfo, ToolsResponse } from '@moodle-mcp/shared';
 import { parseQrLogin } from '@moodle-mcp/shared';
 import { Hono } from 'hono';
 import * as z from 'zod/v4';
 
-import { limitBody } from '../http/body-limit.ts';
 import { exchangeQrLogin } from '../moodle/qr-login.ts';
 import type { SitePolicy } from '../site-policy.ts';
 import { toolCatalog } from '../tools/catalog.ts';

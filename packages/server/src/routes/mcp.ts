@@ -1,8 +1,8 @@
+import type { AppEnv } from '@mcp-commons/worker';
 import { Hono } from 'hono';
 
 import { authenticate } from '../http/auth.ts';
 import { mcpClientFrom } from '../http/client-info.ts';
-import type { AppEnv } from '../http/context.ts';
 import type { Logger } from '../logger.ts';
 import type { McpEndpoint } from '../mcp.ts';
 import type { Sealer } from '../oauth/sealer.ts';
