@@ -1,9 +1,10 @@
 <script lang="ts">
+  import QRDropzone from '@mcp-commons/web/components/QRDropzone.svelte';
   import { launchUrl, profileUrl } from '@moodle-mcp/shared';
 
+  import { decodeQR } from '../lib/qr';
   import { resolveToken } from '../lib/resolve';
   import { session } from '../lib/session.svelte';
-  import QRDropzone from './QRDropzone.svelte';
   import SiteField from './SiteField.svelte';
 
   type Tab = 'link' | 'qr';
@@ -104,7 +105,12 @@
           V
         </kbd>) or pick it here.
       </p>
-      <QRDropzone active={tab === 'qr'} onText={applyText} onError={(message: string) => (error = message)} />
+      <QRDropzone
+        decode={decodeQR}
+        active={tab === 'qr'}
+        onText={applyText}
+        onError={(message: string) => (error = message)}
+      />
       <p class="mt-2 text-xs text-slate-500">
         The image is decoded in your browser and never uploaded. If the code carries a one-time login key,
         only that key is sent to this server to obtain your token.

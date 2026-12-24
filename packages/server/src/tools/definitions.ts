@@ -269,8 +269,10 @@ export const TOOLS = [
   defineTool({
     name: ToolName.GetGradesOverview,
     description:
-      "Show the user's overall grade in every enrolled course in one call. A `-` means no grade yet. For " +
-      'the breakdown inside a course, use get_grades.',
+      "Show the user's overall grade in enrolled courses whose gradebook is visible to students (Moodle " +
+      'omits courses with showgrades disabled, hidden courses, and courses where the user has a ' +
+      'non-gradebook role; if a course is missing, find it with list_courses and call get_grades). A `-` ' +
+      'means no grade yet. For the breakdown inside a course, use get_grades.',
     input: noInput,
     fn: MoodleFunction.CourseGrades,
     params: async (_, client) => ({ userid: await client.userId() }),
