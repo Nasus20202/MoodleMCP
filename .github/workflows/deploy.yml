@@ -16,7 +16,7 @@ concurrency:
 jobs:
   deploy:
     name: Deploy
-    uses: Nasus20202/MCPCommons/.github/workflows/mcp-deploy.yml@05430d4c6be40d01e70a3cdf5a4aac2764d83b10 # 1.41.0
+    uses: Nasus20202/MCPCommons/.github/workflows/mcp-deploy.yml@d729e1d11d9cf94b98cf58ca8809d91d158085c2 # 1.47.0
     with:
       e2e-package: '@moodle-mcp/e2e'
       e2e-label: 'a mock Moodle'
