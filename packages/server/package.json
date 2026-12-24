@@ -11,7 +11,7 @@
     "@modelcontextprotocol/server": "2.6.0",
     "@moodle-mcp/shared": "workspace:*",
     "fflate": "0.8.4",
-    "hono": "5.0.3",
+    "hono": "5.0.4",
     "unpdf": "3.1.0",
     "zod": "4.6.7",
     "@mcp-commons/worker": "github:Nasus20202/MCPCommons#semver:^1.17.0&path:/packages/worker"
