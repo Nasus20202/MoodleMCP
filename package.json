@@ -28,7 +28,7 @@
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
-    "@mcp-commons/config": "github:Nasus20202/MCPCommons#semver:1.80.0&path:/packages/config",
+    "@mcp-commons/config": "github:Nasus20202/MCPCommons#semver:1.81.0&path:/packages/config",
     "@typescript/native": "npm:typescript@7.1.2",
     "@vitest/coverage-v8": "5.1.2",
     "eslint": "10.17.0",
