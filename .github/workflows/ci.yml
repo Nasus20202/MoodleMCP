@@ -16,7 +16,7 @@ concurrency:
 jobs:
   ci:
     name: CI
-    uses: Nasus20202/MCPCommons/.github/workflows/mcp-ci.yml@b51c367020f02cce602e1e4bbb40f35b4987f113 # 1.51.0
+    uses: Nasus20202/MCPCommons/.github/workflows/mcp-ci.yml@3b63ddf0813d4a850a36c9e5f8a357fa5d42fb5b # 1.52.0
     with:
       e2e-package: '@moodle-mcp/e2e'
       e2e-label: 'a mock Moodle'
