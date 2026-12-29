@@ -54,9 +54,14 @@ export class ContainerNetwork implements Outbound {
         (body && isForm ? new URLSearchParams(new TextDecoder().decode(body)).get('wsfunction') : null) ??
         undefined,
     });
+    const headers = Object.fromEntries(request.headers);
+    // Miniflare 5.20261217+ injects `Accept-Encoding: gzip, br` into outbound HTTPS requests.
+    // Request identity encoding so the container never compresses: the body is forwarded as-is
+    // and the `content-encoding` header is stripped below.
+    headers['accept-encoding'] = 'identity';
     const upstream = await sendToContainer(this.#port, url.host, `${url.pathname}${url.search}`, {
       method: request.method,
-      headers: Object.fromEntries(request.headers),
+      headers,
       ...(body && { body }),
     });
     // The body is whole, and Moodle's own encoding was never applied by this hop: drop the headers describing it.
