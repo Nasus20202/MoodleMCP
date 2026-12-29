@@ -269,7 +269,7 @@ importers:
     dependencies:
       '@mcp-commons/worker':
         specifier: github:Nasus20202/MCPCommons#semver:1.86.0&path:/packages/worker
-        version: https://codeload.github.com/Nasus20202/MCPCommons/tar.gz/6554e36f9aa57dc50c8f34246ef82c778ae51418#path:/packages/worker(@modelcontextprotocol/server@2.6.0)(hono@5.0.5)(zod@4.6.7)
+        version: https://codeload.github.com/Nasus20202/MCPCommons/tar.gz/6554e36f9aa57dc50c8f34246ef82c778ae51418#path:/packages/worker(@modelcontextprotocol/server@2.6.0)(hono@5.0.6)(zod@4.6.7)
       '@modelcontextprotocol/server':
         specifier: 2.6.0
         version: 2.6.0
@@ -280,8 +280,8 @@ importers:
         specifier: 0.8.4
         version: 0.8.4
       hono:
-        specifier: 5.0.5
-        version: 5.0.5
+        specifier: 5.0.6
+        version: 5.0.6
       unpdf:
         specifier: 3.1.0
         version: 3.1.0
@@ -1659,8 +1659,8 @@ packages:
     resolution: {integrity: sha512-o5cIFPKDvcNbz8gjVfiguXhjnByXuEPLT3c39hsxD59sLA/6odMTRQNT2DFskAo/i8URfwLZfnqJG1xjVCBi+Q==}
     engines: {node: '>=22.18'}
 
-  hono@5.0.5:
-    resolution: {integrity: sha512-mvf36xYOsOlniL5LK7y1wyFKoF3YjoMDn82/IXNgTsYy9XXkpgr3/sfasrgo+ezNMwFjdS9uTOIjiHvtSztumw==}
+  hono@5.0.6:
+    resolution: {integrity: sha512-1mYlei4WmYX7vg/+hN1Ok4MLmC2U6quQBOG4xBfwVIuAzmfWMckdF8N7oNqRNZrsGLF7iuhMvvxt660gf/C5SQ==}
     engines: {node: '>=22.12.0'}
 
   hookified@1.15.1:
@@ -2729,10 +2729,10 @@ snapshots:
     dependencies:
       svelte: 5.63.0(@typescript-eslint/types@8.77.0)
 
-  '@mcp-commons/worker@https://codeload.github.com/Nasus20202/MCPCommons/tar.gz/6554e36f9aa57dc50c8f34246ef82c778ae51418#path:/packages/worker(@modelcontextprotocol/server@2.6.0)(hono@5.0.5)(zod@4.6.7)':
+  '@mcp-commons/worker@https://codeload.github.com/Nasus20202/MCPCommons/tar.gz/6554e36f9aa57dc50c8f34246ef82c778ae51418#path:/packages/worker(@modelcontextprotocol/server@2.6.0)(hono@5.0.6)(zod@4.6.7)':
     dependencies:
       '@modelcontextprotocol/server': 2.6.0
-      hono: 5.0.5
+      hono: 5.0.6
       zod: 4.6.7
 
   '@modelcontextprotocol/core@2.6.0':
@@ -3443,7 +3443,7 @@ snapshots:
     dependencies:
       hookified: 3.3.1
 
-  hono@5.0.5: {}
+  hono@5.0.6: {}
 
   hookified@1.15.1: {}
 
