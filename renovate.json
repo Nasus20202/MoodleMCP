@@ -1,4 +1,11 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["github>Nasus20202/MCPCommons"]
+  "extends": ["github>Nasus20202/MCPCommons"],
+  "packageRules": [
+    {
+      "matchPackageNames": ["miniflare"],
+      "enabled": false,
+      "description": "miniflare 5.20261217.x ships workerd 1.20261217.1 which breaks outboundService header forwarding to the Moodle container (returns HTML instead of JSON). Pinned to 5.20261216.0 until fixed upstream."
+    }
+  ]
 }

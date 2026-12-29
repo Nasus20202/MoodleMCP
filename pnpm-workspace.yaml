@@ -7,3 +7,9 @@ allowBuilds:
   workerd: true
 
 minimumReleaseAge: 0
+
+# miniflare 5.20261217.x ships workerd 1.20261217.1 which breaks outboundService header forwarding
+# to the Moodle container in scenario tests (Moodle returns HTML instead of JSON).
+# Pinned to 5.20261216.0 until the regression is fixed upstream.
+overrides:
+  miniflare: 5.20261216.0
