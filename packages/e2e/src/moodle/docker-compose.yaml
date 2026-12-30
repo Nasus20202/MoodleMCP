@@ -15,7 +15,7 @@ services:
       retries: 30
 
   web:
-    image: erseco/alpine-moodle:v5.3.2@sha256:dca98630fd57874f8aa2554236a5c4782bd6f87dc054ba9219c69025dc4b474f
+    image: erseco/alpine-moodle:v5.3.2@sha256:029c16af0b5e2ea8c7b6928b5222c4c7126b91e15dd238a8b0fff55bfc1cfcf1
     labels:
       moodle-mcp-e2e: '1'
     depends_on:
