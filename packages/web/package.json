@@ -9,7 +9,7 @@
     "typecheck": "svelte-check --tsconfig ./tsconfig.json"
   },
   "dependencies": {
-    "@mcp-commons/web": "github:Nasus20202/MCPCommons#e1ff44872e8925e553220abed0c832b05a6e201d&path:/packages/web",
+    "@mcp-commons/web": "github:Nasus20202/MCPCommons#be71b0872ed03a869130bb1911f3262c9dd5f979&path:/packages/web",
     "@moodle-mcp/shared": "workspace:*",
     "svelte": "5.63.0",
     "zxing-wasm": "3.1.9"

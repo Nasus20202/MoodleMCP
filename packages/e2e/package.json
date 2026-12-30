@@ -11,7 +11,7 @@
     "test:scenarios": "vitest run --config vitest.scenarios.config.ts"
   },
   "devDependencies": {
-    "@mcp-commons/e2e": "github:Nasus20202/MCPCommons#e1ff44872e8925e553220abed0c832b05a6e201d&path:/packages/e2e",
+    "@mcp-commons/e2e": "github:Nasus20202/MCPCommons#be71b0872ed03a869130bb1911f3262c9dd5f979&path:/packages/e2e",
     "@playwright/test": "1.66.1",
     "@types/node": "26.6.12",
     "@types/qrcode": "1.5.6",
