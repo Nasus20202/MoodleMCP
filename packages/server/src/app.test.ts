@@ -19,12 +19,12 @@ describe('client identification in logs', () => {
       { 'User-Agent': 'claude-code/2.0.1' },
     );
     const lines = logs.map((l) => JSON.parse(l) as Record<string, unknown>);
-    expect(lines.find((l) => l.msg === 'mcp client initialized')).toMatchObject({
+    expect(lines.find((l) => l.msg === '[mcp] client initialized')).toMatchObject({
       clientName: 'claude-code',
       clientVersion: '2.0.1',
       userAgent: 'claude-code/2.0.1',
     });
-    expect(lines.find((l) => String(l.msg).startsWith('POST /mcp'))).toMatchObject({
+    expect(lines.find((l) => String(l.msg).startsWith('[http] POST /mcp'))).toMatchObject({
       userAgent: 'claude-code/2.0.1',
     });
   });
@@ -32,7 +32,7 @@ describe('client identification in logs', () => {
   it('does not log a client for requests other than initialize', async () => {
     const { app, logs } = setup();
     await rpc(app, 'tools/list');
-    expect(logs.join('\n')).not.toContain('mcp client initialized');
+    expect(logs.join('\n')).not.toContain('[mcp] client initialized');
   });
 });
 
@@ -179,7 +179,7 @@ describe('/mcp tools', () => {
     const { app, logs } = setup(() => ({ exception: 'x', errorcode: 'invalidtoken', message: 'm' }));
     await callTool(app, ToolName.GetSiteInfo);
     const lines = logs.map((l) => JSON.parse(l) as Record<string, unknown>);
-    expect(lines.find((l) => l.tool === ToolName.GetSiteInfo)).toMatchObject({
+    expect(lines.find((l) => l.tool === ToolName.GetSiteInfo && l.ok === false)).toMatchObject({
       ok: false,
       error: 'invalidtoken',
     });
@@ -267,7 +267,7 @@ describe('/mcp tools', () => {
     expect(String(lines[0]?.msg)).toMatch(/^auth rejected: Missing Moodle token/);
     const line = lines[1] ?? {};
     expect(line).toMatchObject({ status: 401, ip: '203.0.113.9' });
-    expect(line.msg).toMatch(/^POST \/mcp 401 \d+ms$/);
+    expect(line.msg).toMatch(/^\[http\] POST \/mcp 401 \d+ms$/);
     expect(line).not.toHaveProperty('tokenId');
   });
 });
@@ -312,6 +312,6 @@ it('logs unknown paths at info like any other request, without the query string'
     path: '/wp-login.php',
     ip: '203.0.113.8',
   });
-  expect(line?.msg).toMatch(/^GET \/wp-login\.php 404 \d+ms$/);
+  expect(line?.msg).toMatch(/^\[http\] GET \/wp-login\.php 404 \d+ms$/);
   expect(logs.join('\n')).not.toContain('secret=1');
 });
