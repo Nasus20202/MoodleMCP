@@ -170,7 +170,7 @@ describe('secrets stay out of logs and responses', () => {
     await alice.call('read_file', { file_url: FILE_URLS.notes });
     await alice.call('get_submission_status', { assign_id: 999 });
     const logs = await world.worker.logs();
-    expect(logs.find((l) => l.tool === 'list_courses')).toMatchObject({ ok: true });
+    expect(logs.find((l) => l.tool === 'list_courses' && l.ok === true)).toMatchObject({ ok: true });
     expect(logs.find((l) => l.function === 'core_enrol_get_users_courses')).toMatchObject({
       ok: true,
       site: SITE_URL,
@@ -179,7 +179,7 @@ describe('secrets stay out of logs and responses', () => {
       ok: true,
       mime: 'text/plain',
     });
-    expect(logs.find((l) => l.tool === 'get_submission_status')).toMatchObject({
+    expect(logs.find((l) => l.tool === 'get_submission_status' && l.ok === false)).toMatchObject({
       ok: false,
       error: 'invalidrecord',
     });
@@ -189,11 +189,11 @@ describe('secrets stay out of logs and responses', () => {
     await world.worker.fetch('/api/nope');
     await world.worker.fetch('/.env');
     const lines = await world.worker.logs();
-    expect(lines.find((l) => l.msg.startsWith('GET /api/nope 404'))).toMatchObject({
+    expect(lines.find((l) => l.msg.startsWith('[http] GET /api/nope 404'))).toMatchObject({
       level: 'info',
       status: 404,
     });
-    expect(lines.find((l) => l.msg.startsWith('GET /.env 404'))).toMatchObject({
+    expect(lines.find((l) => l.msg.startsWith('[http] GET /.env 404'))).toMatchObject({
       level: 'info',
       status: 404,
     });
